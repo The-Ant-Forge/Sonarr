@@ -27,7 +27,7 @@ public class CalendarFeedController : Controller
     }
 
     [HttpGet("Sonarr.ics")]
-    public ContentHttpResult GetCalendarFeed(int pastDays = 7, int futureDays = 28, string tags = "", bool unmonitored = false, bool premieresOnly = false, bool asAllDay = false, bool includeSpecials = true)
+    public Results<ContentHttpResult, NoContent> GetCalendarFeed(int pastDays = 7, int futureDays = 28, string tags = "", bool unmonitored = false, bool premieresOnly = false, bool asAllDay = false, bool includeSpecials = true)
     {
         var start = DateTime.Today.AddDays(-pastDays);
         var end = DateTime.Today.AddDays(futureDays);
@@ -96,9 +96,9 @@ public class CalendarFeedController : Controller
             }
         }
 
-        var serializer = (IStringSerializer)new SerializerFactory().Build(calendar.GetType(), new SerializationContext())!;
-        var icalendar = serializer.SerializeToString(calendar) ?? string.Empty;
+        var serializer = new SerializerFactory().Build(calendar.GetType(), new SerializationContext()) as IStringSerializer;
+        var icalendar = serializer?.SerializeToString(calendar);
 
-        return TypedResults.Content(icalendar, "text/calendar");
+        return icalendar is null ? TypedResults.NoContent() : TypedResults.Content(icalendar, "text/calendar");
     }
 }
