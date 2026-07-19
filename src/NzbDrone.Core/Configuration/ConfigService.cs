@@ -197,9 +197,13 @@ namespace NzbDrone.Core.Configuration
             set { SetValue("DownloadClientHistoryLimit", value); }
         }
 
-        // Name says "WhenImporting" but it skips all free space checks (import + download).
-        // Renaming deferred: DB key "SkipFreeSpaceCheckWhenImporting" stored in config table,
-        // would need migration or alias for backwards compat across 8+ files.
+        public bool SkipFreeSpaceCheckWhenGrabbing
+        {
+            get { return GetValueBoolean("SkipFreeSpaceCheckWhenGrabbing", false); }
+
+            set { SetValue("SkipFreeSpaceCheckWhenGrabbing", value); }
+        }
+
         public bool SkipFreeSpaceCheckWhenImporting
         {
             get { return GetValueBoolean("SkipFreeSpaceCheckWhenImporting", false); }
