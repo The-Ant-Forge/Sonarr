@@ -81,8 +81,6 @@ namespace NzbDrone.Core.Tv
                 }
             }
 
-            _eventAggregator.PublishEvent(new SeriesAddCompletedEvent(series));
-
             // If both options are enabled search for the whole series, which will only include monitored episodes.
             // This way multiple searches for the same season are skipped, though a season that can't be upgraded may be
             // searched, but the logs will be more explicit.
@@ -109,6 +107,8 @@ namespace NzbDrone.Core.Tv
 
             // After add options are processed, check if the series is already complete.
             UnmonitorCompletedSeries(series);
+
+            _eventAggregator.PublishEvent(new SeriesAddCompletedEvent(series));
         }
 
         /// <summary>
