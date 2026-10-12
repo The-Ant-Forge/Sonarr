@@ -286,7 +286,7 @@ namespace NzbDrone.Core.Tv
                             _logger.Error(e, "Couldn't refresh info for {0}", seriesLocal);
                         }
 
-                        UpdateTags(series);
+                        UpdateTags(seriesLocal);
 
                         if (scannedPaths.Add(seriesLocal.Path))
                         {
@@ -296,7 +296,7 @@ namespace NzbDrone.Core.Tv
                     else
                     {
                         _logger.Info("Skipping refresh of series: {0}", seriesLocal.Title);
-                        UpdateTags(series);
+                        UpdateTags(seriesLocal);
 
                         if (scannedPaths.Add(seriesLocal.Path))
                         {
