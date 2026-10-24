@@ -18,25 +18,21 @@ public class CleansingConsoleLogLayout : Layout
 
     protected override string GetFormattedMessage(LogEventInfo logEvent)
     {
-        var message = _inner.Render(logEvent);
-
-        if (RuntimeInfo.IsProduction)
+        if (!RuntimeInfo.IsProduction)
         {
-            return CleanseLogMessage.Cleanse(message);
+            return _inner.Render(logEvent);
         }
 
-        return message;
+        return CleanseLogMessage.Cleanse(logEvent, RenderUncleansed);
     }
 
     protected override void RenderFormattedMessage(LogEventInfo logEvent, StringBuilder target)
     {
-        target.Append(_inner.Render(logEvent));
+        target.Append(GetFormattedMessage(logEvent));
+    }
 
-        if (RuntimeInfo.IsProduction)
-        {
-            var result = CleanseLogMessage.Cleanse(target.ToString());
-            target.Clear();
-            target.Append(result);
-        }
+    private string RenderUncleansed(LogEventInfo logEvent)
+    {
+        return _inner.Render(logEvent);
     }
 }
