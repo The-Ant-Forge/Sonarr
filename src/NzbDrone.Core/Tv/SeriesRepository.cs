@@ -16,6 +16,7 @@ namespace NzbDrone.Core.Tv
         List<Series> FindByTvRageId(int tvRageId);
         List<Series> FindByImdbId(string imdbId);
         Series FindByPath(string path);
+        List<Series> FindByIds(List<int> ids);
         Dictionary<int, int> AllSeriesTvdbIds();
         Dictionary<int, string> AllSeriesPaths();
         Dictionary<int, List<int>> AllSeriesTags();
@@ -90,6 +91,11 @@ namespace NzbDrone.Core.Tv
         public List<Series> GetMonitored()
         {
             return Query(s => s.Monitored == true);
+        }
+
+        public List<Series> FindByIds(List<int> ids)
+        {
+            return Query(s => ids.Contains(s.Id));
         }
 
         public Dictionary<int, int> AllSeriesTvdbIds()
