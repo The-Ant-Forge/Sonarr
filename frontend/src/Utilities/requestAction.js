@@ -1,5 +1,5 @@
+import $ from 'jquery';
 import createAjaxRequest from './createAjaxRequest';
-import serializeQueryParams from './serializeQueryParams';
 
 function flattenProviderData(providerData) {
   return Object.keys(providerData).reduce((acc, key) => {
@@ -16,17 +16,22 @@ function flattenProviderData(providerData) {
 }
 
 function requestAction(payload) {
-  const { provider, action, providerData, queryParams } = payload;
+  const {
+    provider,
+    action,
+    providerData,
+    queryParams
+  } = payload;
 
   const ajaxOptions = {
     url: `/${provider}/action/${action}`,
     contentType: 'application/json',
     method: 'POST',
-    data: JSON.stringify(flattenProviderData(providerData)),
+    data: JSON.stringify(flattenProviderData(providerData))
   };
 
   if (queryParams) {
-    ajaxOptions.url += `?${serializeQueryParams(queryParams)}`;
+    ajaxOptions.url += `?${$.param(queryParams, true)}`;
   }
 
   return createAjaxRequest(ajaxOptions).request;

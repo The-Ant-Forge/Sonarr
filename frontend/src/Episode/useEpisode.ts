@@ -118,25 +118,42 @@ export const useToggleEpisodesMonitored = (queryKey: QueryKey) => {
     method: 'PUT',
     mutationOptions: {
       onSuccess: (_data, variables) => {
-        queryClient.setQueryData<Episode[] | undefined>(
-          queryKey,
-          (oldEpisodes) => {
-            if (!oldEpisodes) {
-              return oldEpisodes;
+        queryClient.setQueryData<
+          Episode[] | PagedQueryResponse<Episode> | undefined
+        >(queryKey, (oldData) => {
+          if (!oldData) {
+            return oldData;
+          }
+
+          if ('records' in oldData) {
+            return {
+              ...oldData,
+              records: oldData.records.map((record) => {
+                if (variables.episodeIds.includes(record.id)) {
+                  return {
+                    ...record,
+                    monitored: variables.monitored,
+                  };
+                }
+
+                return record;
+              }),
+            };
+          }
+
+          return oldData.map((oldEpisode) => {
+            if (variables.episodeIds.includes(oldEpisode.id)) {
+              return {
+                ...oldEpisode,
+                monitored: variables.monitored,
+              };
             }
 
-            return oldEpisodes.map((oldEpisode) => {
-              if (variables.episodeIds.includes(oldEpisode.id)) {
-                return {
-                  ...oldEpisode,
-                  monitored: variables.monitored,
-                };
-              }
+            return oldEpisode;
+          });
+        });
 
-              return oldEpisode;
-            });
-          }
-        );
+        queryClient.invalidateQueries({ queryKey });
       },
     },
   });
@@ -153,11 +170,11 @@ const DEFAULT_EPISODES: Episode[] = [];
 
 export const useEpisodesWithIds = (episodeIds: number[]) => {
   const queryClient = useQueryClient();
-  const queryKey = getQueryKey('episodes');
+  const queryKey = episodeQueryKeyStore((state) => state.episodes);
 
   return queryKey
-    ? (queryClient
+    ? queryClient
         .getQueryData<Episode[]>(queryKey)
-        ?.filter((e) => episodeIds.includes(e.id)) ?? DEFAULT_EPISODES)
+        ?.filter((e) => episodeIds.includes(e.id)) ?? DEFAULT_EPISODES
     : DEFAULT_EPISODES;
 };

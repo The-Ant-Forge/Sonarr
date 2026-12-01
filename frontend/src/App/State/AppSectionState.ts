@@ -71,7 +71,8 @@ export interface AppSectionListState<T> {
 }
 
 export interface AppSectionProviderState<T>
-  extends AppSectionDeleteState, AppSectionSaveState {
+  extends AppSectionDeleteState,
+    AppSectionSaveState {
   isFetching: boolean;
   isPopulated: boolean;
   isTesting?: boolean;

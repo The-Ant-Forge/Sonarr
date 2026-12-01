@@ -5,9 +5,10 @@ import translate from 'Utilities/String/translate';
 import EnhancedSelectInputOption, {
   EnhancedSelectInputOptionProps,
 } from './EnhancedSelectInputOption';
-import styles from './RootFolderSelectInputOption.css';
+import styles from './RootFolderSelectInputOption.module.css';
 
-interface RootFolderSelectInputOptionProps extends EnhancedSelectInputOptionProps {
+interface RootFolderSelectInputOptionProps
+  extends EnhancedSelectInputOptionProps {
   id: string;
   value: string;
   freeSpace?: number;

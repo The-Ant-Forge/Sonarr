@@ -14,7 +14,7 @@ import {
   ImportListExclusion,
   useDeleteImportListExclusion,
 } from './useImportListExclusions';
-import styles from './ImportListExclusionRow.css';
+import styles from './ImportListExclusionRow.module.css';
 
 interface ImportListExclusionRowProps extends ImportListExclusion {
   onModalClose: () => void;
@@ -59,6 +59,8 @@ function ImportListExclusionRow({
     setDeleteImportListExclusionModalClosed,
   ] = useModalOpenState(false);
 
+  const editLabel = translate('EditImportListExclusionWithTitle', { title });
+
   const handleDeletePress = useCallback(() => {
     deleteImportListExclusion();
   }, [deleteImportListExclusion]);
@@ -77,6 +79,8 @@ function ImportListExclusionRow({
       <TableRowCell className={styles.actions}>
         <IconButton
           name={icons.EDIT}
+          title={editLabel}
+          aria-label={editLabel}
           onPress={setEditImportListExclusionModalOpen}
         />
       </TableRowCell>

@@ -5,6 +5,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import LazyLoad from 'react-lazyload';
 import translate from 'Utilities/String/translate';
 import { CoverType, Image } from './Series';
 
@@ -28,6 +29,7 @@ export interface SeriesImageProps {
   placeholder: string;
   size?: number;
   lazy?: boolean;
+  overflow?: boolean;
   title: string;
   onError?: () => void;
   onLoad?: () => void;
@@ -43,6 +45,7 @@ function SeriesImage({
   placeholder,
   size = 250,
   lazy = true,
+  overflow = false,
   title,
   onError,
   onLoad,
@@ -95,6 +98,7 @@ function SeriesImage({
 
       setUrl(getUrl(nextImage, coverType, pixelRatio * size));
       setHasError(false);
+      setIsLoaded(true);
     } else if (!nextImage) {
       if (image.current) {
         image.current = null;
@@ -115,7 +119,37 @@ function SeriesImage({
   }, []);
 
   if (hasError || !url) {
-    return <img className={className} style={style} src={placeholder} />;
+    return (
+      <img alt={alt} className={className} style={style} src={placeholder} />
+    );
+  }
+
+  if (lazy) {
+    return (
+      <LazyLoad
+        height={size}
+        offset={100}
+        overflow={overflow}
+        placeholder={
+          <img
+            alt={alt}
+            className={className}
+            style={style}
+            src={placeholder}
+          />
+        }
+      >
+        <img
+          alt={alt}
+          className={className}
+          style={style}
+          src={url}
+          rel="noreferrer"
+          onError={handleError}
+          onLoad={handleLoad}
+        />
+      </LazyLoad>
+    );
   }
 
   return (
@@ -124,7 +158,6 @@ function SeriesImage({
       className={className}
       style={style}
       src={isLoaded ? url : placeholder}
-      loading={lazy ? 'lazy' : undefined}
       onError={handleError}
       onLoad={handleLoad}
     />
