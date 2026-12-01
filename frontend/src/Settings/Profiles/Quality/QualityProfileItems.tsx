@@ -35,6 +35,7 @@ interface QualityProfileItemsProps {
   onGroupAllowedChange: (id: number, allowed: boolean) => void;
   onItemGroupNameChange: (groupId: number, name: string) => void;
   onSizeChange: (sizeChange: SizeChanged) => void;
+  onCopySizes: (sourceQualityId: number, targetQualityIds: number[]) => void;
   onMoveItem: (itemId: string, containerId: string, offset: number) => void;
   onMoveItemTo: (
     itemId: string,
@@ -61,6 +62,7 @@ function QualityProfileItems({
   onGroupAllowedChange,
   onItemGroupNameChange,
   onSizeChange,
+  onCopySizes,
   onMoveItem,
   onMoveItemTo,
 }: QualityProfileItemsProps) {
@@ -86,6 +88,31 @@ function QualityProfileItems({
           : []
       ),
     [displayItems]
+  );
+
+  // Quality IDs in the order they are displayed (top to bottom), so
+  // "copy sizes down" applies to everything visually below the source.
+  const displayQualityIds = useMemo(
+    () =>
+      displayItems.flatMap((entry) =>
+        entry.kind === 'group'
+          ? entry.items.map((item) => item.quality.id)
+          : [entry.item.quality.id]
+      ),
+    [displayItems]
+  );
+
+  const handleCopySizesDown = useCallback(
+    (qualityId: number) => {
+      const index = displayQualityIds.indexOf(qualityId);
+
+      if (index < 0 || index === displayQualityIds.length - 1) {
+        return;
+      }
+
+      onCopySizes(qualityId, displayQualityIds.slice(index + 1));
+    },
+    [displayQualityIds, onCopySizes]
   );
 
   const handleSelectMode = useCallback(
@@ -183,6 +210,7 @@ function QualityProfileItems({
                 onItemGroupNameChange={onItemGroupNameChange}
                 onDeleteGroupPress={onDeleteGroupPress}
                 onSizeChange={onSizeChange}
+                onCopySizesDown={handleCopySizesDown}
                 onMoveItem={onMoveItem}
                 onMoveItemTo={onMoveItemTo}
               />
@@ -211,6 +239,7 @@ function QualityProfileItems({
               onCreateGroupPress={onCreateGroupPress}
               onItemAllowedChange={onItemAllowedChange}
               onSizeChange={onSizeChange}
+              onCopySizesDown={handleCopySizesDown}
               onMoveItem={onMoveItem}
               onMoveItemTo={onMoveItemTo}
             />

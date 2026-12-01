@@ -37,6 +37,7 @@ interface QualityProfileItemProps {
   onCreateGroupPress?: (qualityId: number) => void;
   onItemAllowedChange: (qualityId: number, allowed: boolean) => void;
   onSizeChange: (change: SizeChanged) => void;
+  onCopySizesDown?: (qualityId: number) => void;
   onMoveItem: (itemId: string, containerId: string, offset: number) => void;
   onMoveItemTo: (
     itemId: string,
@@ -63,6 +64,7 @@ function QualityProfileItem({
   onCreateGroupPress,
   onItemAllowedChange,
   onSizeChange,
+  onCopySizesDown,
   onMoveItem,
   onMoveItemTo,
 }: QualityProfileItemProps) {
@@ -174,6 +176,7 @@ function QualityProfileItem({
             preferredSize={preferredSize}
             failures={failures}
             onSizeChange={onSizeChange}
+            onCopySizesDown={onCopySizesDown}
           />
         </div>
       ) : null}

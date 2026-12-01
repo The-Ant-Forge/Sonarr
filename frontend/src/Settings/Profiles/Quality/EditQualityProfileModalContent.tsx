@@ -234,6 +234,43 @@ function EditQualityProfileModalContent({
     [items, updateValue]
   );
 
+  const handleCopySizes = useCallback(
+    (sourceQualityId: number, targetQualityIds: number[]) => {
+      const source = items.value
+        .flatMap((item) =>
+          'quality' in item ? [item] : (item as QualityProfileGroup).items
+        )
+        .find((item) => item.quality.id === sourceQualityId);
+
+      if (!source) {
+        return;
+      }
+
+      const { minSize, maxSize, preferredSize } = source;
+      const targets = new Set(targetQualityIds);
+
+      const applySizes = (
+        item: QualityProfileQualityItem
+      ): QualityProfileQualityItem =>
+        targets.has(item.quality.id)
+          ? { ...item, minSize, maxSize, preferredSize }
+          : item;
+
+      const newItems = items.value.map((item) => {
+        if ('quality' in item) {
+          return applySizes(item);
+        }
+
+        const group = item as QualityProfileGroup;
+
+        return { ...group, items: group.items.map(applySizes) };
+      });
+
+      updateValue('items', newItems);
+    },
+    [items, updateValue]
+  );
+
   const handleCreateGroupPress = useCallback(
     (qualityId: number) => {
       const groupId =
@@ -507,6 +544,7 @@ function EditQualityProfileModalContent({
                     onGroupAllowedChange={handleGroupAllowedChange}
                     onItemGroupNameChange={handleGroupNameChange}
                     onSizeChange={handleSizeChange}
+                    onCopySizes={handleCopySizes}
                     onMoveItem={handleMoveItem}
                     onMoveItemTo={handleMoveItemTo}
                   />
