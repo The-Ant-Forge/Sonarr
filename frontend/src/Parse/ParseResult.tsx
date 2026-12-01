@@ -2,6 +2,7 @@ import React from 'react';
 import FieldSet from 'Components/FieldSet';
 import EpisodeFormats from 'Episode/EpisodeFormats';
 import SeriesTitleLink from 'Series/SeriesTitleLink';
+import padNumber from 'Utilities/Number/padNumber';
 import translate from 'Utilities/String/translate';
 import { ParseModel } from './ParseModel';
 import ParseResultItem from './ParseResultItem';
@@ -28,7 +29,7 @@ function ParseResult(props: ParseResultProps) {
     seriesTitleInfo,
     releaseGroup,
     releaseHash,
-    seasonNumber,
+    seasonNumbers = [],
     episodeNumbers,
     absoluteEpisodeNumbers,
     special,
@@ -81,11 +82,18 @@ function ParseResult(props: ParseResultProps) {
         <div className={styles.container}>
           <div className={styles.column}>
             <ParseResultItem
-              title={translate('SeasonNumber')}
+              title={
+                seasonNumbers.length > 1
+                  ? translate('SeasonNumbers')
+                  : translate('SeasonNumber')
+              }
               data={
-                seasonNumber === 0 && absoluteEpisodeNumbers.length
+                seasonNumbers.length === 0 ||
+                (seasonNumbers.length === 1 &&
+                  seasonNumbers[0] === 0 &&
+                  absoluteEpisodeNumbers.length)
                   ? '-'
-                  : seasonNumber
+                  : seasonNumbers.join(', ')
               }
             />
 
@@ -200,7 +208,11 @@ function ParseResult(props: ParseResultProps) {
 
         <ParseResultItem
           title={translate('MatchedToSeason')}
-          data={episodes.length ? episodes[0].seasonNumber : '-'}
+          data={
+            episodes.length
+              ? [...new Set(episodes.map((e) => e.seasonNumber))].join(', ')
+              : '-'
+          }
         />
 
         <ParseResultItem
@@ -211,7 +223,7 @@ function ParseResult(props: ParseResultProps) {
                 {episodes.map((e) => {
                   return (
                     <div key={e.id}>
-                      {e.episodeNumber}
+                      {e.seasonNumber}x{padNumber(e.episodeNumber, 2)}
                       {series?.seriesType === 'anime' && e.absoluteEpisodeNumber
                         ? ` (${e.absoluteEpisodeNumber})`
                         : ''}{' '}
