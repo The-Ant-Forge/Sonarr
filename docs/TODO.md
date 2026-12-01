@@ -7,7 +7,8 @@ _6,656 unit tests passing as of 2026-12-01 (after upstream v5 sync Stage 1). One
 ## Upstream v5 Sync (`docs/Spec-Upstream-Sync-2026-12.md`)
 
 - [x] Stage 1 — backend: 365 upstream commits applied on `upstream-sync-2026-12` (ledger: `docs/Upstream-Sync-2026-12-Ledger.tsv`)
-- [ ] Deploy Stage 1 to `D:\Apps\Sonarr` (back up `sonarr.db` first — migrations 231–241 run) and smoke-test via Seerr
+- [x] Deploy Stage 1 to `D:\Apps\Sonarr` (2026-12-01; pre-deploy backup in `Backups/pre-v5-sync-2026-12-01/`, DB migrated 230→241, Seerr's v3 calls smoke-tested via API)
+- [ ] Confirm a real request end-to-end from the Seerr UI
 - [ ] Stage 2 — adopt upstream frontend wholesale (Vite, react-query, v5 redesign) and re-port fork UI features
 - [ ] Merge `upstream-sync-2026-12` into `v5-develop`, retag
 
