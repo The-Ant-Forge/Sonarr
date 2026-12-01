@@ -518,6 +518,19 @@ function MediaManagement() {
                 </FormRow>
 
                 <FormRow size={sizes.MEDIUM}>
+                  <FormLabel>{translate('UnmonitorOnDownload')}</FormLabel>
+                  <FormInputHelpText
+                    text={translate('UnmonitorOnDownloadHelpText')}
+                  />
+                  <FormInput
+                    type={inputTypes.CHECK}
+                    name="unmonitorOnDownload"
+                    onChange={handleInputChange}
+                    {...settings.unmonitorOnDownload}
+                  />
+                </FormRow>
+
+                <FormRow size={sizes.MEDIUM}>
                   <FormLabel>
                     {translate('DownloadPropersAndRepacks')}
                   </FormLabel>
@@ -583,6 +596,25 @@ function MediaManagement() {
                     values={rescanAfterRefreshOptions}
                     onChange={handleInputChange}
                     {...settings.rescanAfterRefresh}
+                  />
+                </FormRow>
+
+                <FormRow
+                  advancedSettings={showAdvancedSettings}
+                  isAdvanced={true}
+                  size={sizes.MEDIUM}
+                >
+                  <FormLabel>
+                    {translate('RefreshMonitoredSeriesOnly')}
+                  </FormLabel>
+                  <FormInputHelpText
+                    text={translate('RefreshMonitoredSeriesOnlyHelpText')}
+                  />
+                  <FormInput
+                    type={inputTypes.CHECK}
+                    name="refreshMonitoredOnly"
+                    onChange={handleInputChange}
+                    {...settings.refreshMonitoredOnly}
                   />
                 </FormRow>
 

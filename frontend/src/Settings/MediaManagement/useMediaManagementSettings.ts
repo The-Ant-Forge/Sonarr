@@ -19,9 +19,11 @@ export interface MediaManagementSettingsModel {
   extraFileExtensions: string;
   userRejectedExtensions: string;
   autoUnmonitorPreviouslyDownloadedEpisodes: boolean;
+  unmonitorOnDownload: boolean;
   downloadPropersAndRepacks: string;
   enableMediaInfo: boolean;
   rescanAfterRefresh: string;
+  refreshMonitoredOnly: boolean;
   setPermissionsLinux: boolean;
   chmodFolder: string;
   chownGroup: string;
