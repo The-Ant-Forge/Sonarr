@@ -31,6 +31,7 @@ Sonarr is a PVR for Usenet and BitTorrent users. It can monitor multiple RSS fee
 - **WhereBuilder crash fix** — `GetMonitored()` query with bare boolean expression no longer crashes SQLite WhereBuilder
 - **Parser null reference fix** — `FindByTvdbId()` null result no longer causes crash in release parsing
 - **MediaInfoFormatter null guards** — Files where FFprobe returns null PrimaryAudioStream no longer crash during import
+- **Quality profile size slider** — slider spans 0–100 MiB/min on a steeper curve so typical x265/AV1 sizes (5–20 MiB/min) use most of its travel; larger values can still be typed. Min/preferred/max only need to be in order (upstream forces a 5 MiB/min gap)
 - **Quality profile "copy sizes to all below"** — In Edit Sizes mode, copy one quality's min/preferred/max sizes to every quality listed beneath it (including grouped qualities)
 
 ### New feature: UnmonitorOnDownload

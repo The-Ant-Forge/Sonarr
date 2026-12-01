@@ -102,7 +102,7 @@ CSS modules are `*.module.css`; `composes:` paths are bare (`'Components/Link/Bu
 ## Frontend policy
 The frontend follows upstream wholesale (adopted in the 2026-12 sync). Fork UI changes are kept to a minimum so future syncs stay cheap. Current fork-only UI features:
 - Media Management → *Unmonitor on Download*, advanced *Refresh Monitored Series Only*
-- Quality profile Edit Sizes → *Copy sizes to all qualities below*
+- Quality profile Edit Sizes → *Copy sizes to all qualities below*; size slider spans 0–100 MiB/min on a 1.5 curve with a 0.1 ordering gap (upstream: 0–1000, 1.1 curve, 5 MiB gap)
 
 When the backend renames/removes a v5 field or query parameter, the UI must change in the same sync — check `git diff <base>..HEAD -- 'src/Sonarr.Api.V5/**/*Resource.cs' 'src/Sonarr.Api.V5/**/*Controller.cs'` for removed members.
 

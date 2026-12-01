@@ -65,9 +65,10 @@ tractable. Instead:
   filter). Re-ported:
   - `bcbcb4fb13` Media Management: *Unmonitor on Download*, *Refresh Monitored Series Only*
   - `06fb26d952` Quality profile *Copy sizes to all qualities below*
+  - Quality profile size slider: 0–100 MiB/min range, 1.5 curve, 0.1 MiB ordering gap (re-added at user request — 1080p x265 sits at 7–14 MiB/min)
 - Dropped (upstream equivalent or not worth the divergence): dependency removals (jQuery, polyfills,
   react-custom-scrollbars-2, redux-localstorage, mobile-detect …), ESLint 9/Prettier 3/Stylelint 17,
-  `@sentry/browser` 10, size-editor UX tweaks (upstream now clamps on blur), grouped-quality size fix and
+  `@sentry/browser` 10, size-editor input debounce (upstream now clamps on blur), grouped-quality size fix and
   `SeriesSearchInput` fix (fixed upstream), SignalR debug-log redaction, init-failure guard, Twitter link removal.
 - Interim (pre-Stage-2) fixes `e046cbbfef`, `c9dbdf7768` brought forward upstream frontend for v5 contract
   changes (queue `seasons`, parse `seasonNumbers`, queue `removalMethod`/`blocklistMethod`); superseded by the
