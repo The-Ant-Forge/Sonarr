@@ -17,7 +17,7 @@ export interface ParsedEpisodeInfo {
   seriesTitle: string;
   seriesTitleInfo: SeriesTitleInfo;
   quality: QualityModel;
-  seasonNumber: number;
+  seasonNumbers: number[] | undefined;
   episodeNumbers: number[];
   absoluteEpisodeNumbers: number[];
   specialAbsoluteEpisodeNumbers: number[];
