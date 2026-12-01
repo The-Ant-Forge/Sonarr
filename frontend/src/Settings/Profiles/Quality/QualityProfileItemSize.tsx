@@ -21,10 +21,17 @@ import styles from './QualityProfileItemSize.module.css';
 const MIN = 0;
 const MAX = 1000;
 const STEP_SIZE = 0.1;
-const MIN_DISTANCE = 3;
-const SIZE_GAP = 5;
-const SLIDER_MAX = roundNumber(Math.pow(MAX, 1 / 1.1));
-const SLIDER_PREFERRED_DEFAULT = SLIDER_MAX - MIN_DISTANCE;
+// Fork: the slider only spans 0-100 MiB/min on a steeper curve so typical
+// x265/AV1 sizes (roughly 5-20 MiB/min) get most of the slider's travel.
+// Values above SLIDER_RANGE can still be typed (up to MAX); the slider end
+// means "unlimited". The gap between min/preferred/max is only enforced as
+// ordering (the backend requires min <= preferred <= max, nothing more).
+const SLIDER_RANGE = 100;
+const SLIDER_EXPONENT = 1.5;
+const MIN_DISTANCE = 0.5;
+const SIZE_GAP = 0.1;
+const SLIDER_MAX = roundNumber(Math.pow(SLIDER_RANGE, 1 / SLIDER_EXPONENT));
+const SLIDER_PREFERRED_DEFAULT = roundNumber(SLIDER_MAX - MIN_DISTANCE);
 
 interface SizeProps {
   minSize: number | null;
@@ -61,9 +68,30 @@ function thumbRenderer({ key, ...props }: HTMLProps<HTMLDivElement>) {
 
 function getSliderValue(value: number | null, defaultValue: number): number {
   const sliderValue =
-    value != null && value > 0 ? Math.pow(value, 1 / 1.1) : defaultValue;
+    value != null && value > 0
+      ? Math.min(Math.pow(value, 1 / SLIDER_EXPONENT), SLIDER_MAX)
+      : defaultValue;
 
   return roundNumber(sliderValue);
+}
+
+// Converts a slider position back to MiB/min. A thumb that hasn't moved keeps
+// its exact current value; `unsetValue` is the position meaning "no limit".
+function fromSliderValue(
+  sliderValue: number,
+  currentSliderValue: number | null,
+  currentValue: number | null,
+  unsetValue?: number
+): number | null {
+  if (sliderValue === currentSliderValue) {
+    return currentValue;
+  }
+
+  if (unsetValue != null && sliderValue === unsetValue) {
+    return null;
+  }
+
+  return roundNumber(Math.pow(sliderValue, SLIDER_EXPONENT));
 }
 
 function getSliderSizes({
@@ -177,20 +205,28 @@ export default function QualityProfileItemSize({
         maxSize: sliderMaxSize,
       });
 
+      // Thumbs the user didn't move keep their exact current value, so values
+      // beyond the slider's range (or between slider steps) aren't rewritten.
+      const current = getSliderSizes({ minSize, preferredSize, maxSize });
+
       onSizeChange?.({
         qualityId: id,
-        minSize: roundNumber(Math.pow(sliderMinSize, 1.1)),
-        preferredSize:
-          sliderPreferredSize === SLIDER_PREFERRED_DEFAULT
-            ? null
-            : roundNumber(Math.pow(sliderPreferredSize, 1.1)),
-        maxSize:
-          sliderMaxSize === SLIDER_MAX
-            ? null
-            : roundNumber(Math.pow(sliderMaxSize, 1.1)),
+        minSize: fromSliderValue(sliderMinSize, current.minSize, minSize),
+        preferredSize: fromSliderValue(
+          sliderPreferredSize,
+          current.preferredSize,
+          preferredSize,
+          SLIDER_PREFERRED_DEFAULT
+        ),
+        maxSize: fromSliderValue(
+          sliderMaxSize,
+          current.maxSize,
+          maxSize,
+          SLIDER_MAX
+        ),
       });
     },
-    [id, setSizes, onSizeChange]
+    [id, minSize, preferredSize, maxSize, setSizes, onSizeChange]
   );
 
   const pendingChange = useRef<PendingSizeChange | null>(null);
@@ -290,14 +326,14 @@ export default function QualityProfileItemSize({
           min={MIN}
           max={SLIDER_MAX}
           step={STEP_SIZE}
-          minDistance={3}
+          minDistance={MIN_DISTANCE}
           value={[sizes.minSize, sizes.preferredSize, sizes.maxSize]}
           withTracks={true}
           // eslint-disable-next-line @typescript-eslint/ban-ts-comment
           // @ts-ignore allowCross is still available in the version currently used
           allowCross={false}
           snapDragDisabled={true}
-          pearling={true}
+          pearling={false}
           renderThumb={thumbRenderer}
           renderTrack={trackRenderer}
           onChange={handleSliderChange}
