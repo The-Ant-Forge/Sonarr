@@ -76,13 +76,12 @@ public class CalendarFeedController : Controller
 
             if (asAllDay)
             {
-                var airDate = episode.AirDateUtc!.Value.ToLocalTime();
-                occurrence.Start = new CalDateTime(airDate.Year, airDate.Month, airDate.Day);
+                occurrence.Start = new CalDateTime(episode.AirDateUtc!.Value, false);
             }
             else
             {
-                occurrence.Start = new CalDateTime(episode.AirDateUtc!.Value);
-                occurrence.End = new CalDateTime(episode.AirDateUtc.Value.AddMinutes(series.Runtime));
+                occurrence.Start = new CalDateTime(episode.AirDateUtc!.Value, true);
+                occurrence.End = new CalDateTime(episode.AirDateUtc.Value.AddMinutes(series.Runtime), true);
             }
 
             switch (series.SeriesType)
