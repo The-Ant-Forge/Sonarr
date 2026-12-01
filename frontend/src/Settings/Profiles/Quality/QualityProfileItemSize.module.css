@@ -116,3 +116,20 @@
 .failures {
   margin-top: 8px;
 }
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.copySizesDown {
+  composes: button from 'Components/Link/IconButton.module.css';
+
+  flex-shrink: 0;
+  color: var(--inkFaint);
+
+  &:hover {
+    color: var(--accent);
+  }
+}

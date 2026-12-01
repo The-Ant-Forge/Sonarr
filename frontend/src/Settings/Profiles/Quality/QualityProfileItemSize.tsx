@@ -2,8 +2,9 @@ import React, { HTMLProps, useCallback, useRef, useState } from 'react';
 import ReactSlider from 'react-slider';
 import FormInputHelpText from 'Components/Form/FormInputHelpText';
 import NumberInput from 'Components/Form/NumberInput';
+import IconButton from 'Components/Link/IconButton';
 import Popover from 'Components/Tooltip/Popover';
-import { tooltipPositions } from 'Helpers/Props';
+import { icons, tooltipPositions } from 'Helpers/Props';
 import QualityDefinitionLimits from 'Settings/Quality/Definition/QualityDefinitionLimits';
 import { InputChanged } from 'typings/inputs';
 import { Failure } from 'typings/pending';
@@ -47,6 +48,7 @@ export interface QualityProfileItemSizeProps {
   maxSize: number | null;
   failures?: ItemFailures;
   onSizeChange: (props: SizeChanged) => void;
+  onCopySizesDown?: (qualityId: number) => void;
 }
 
 function trackRenderer({ key, ...props }: HTMLProps<HTMLDivElement>) {
@@ -157,6 +159,7 @@ export default function QualityProfileItemSize({
   preferredSize,
   failures = emptyItemFailures(),
   onSizeChange,
+  onCopySizesDown,
 }: QualityProfileItemSizeProps) {
   const [sizes, setSizes] = useState<SizeProps>(
     getSliderSizes({ minSize, preferredSize, maxSize })
@@ -245,6 +248,10 @@ export default function QualityProfileItemSize({
     [handleInputChange]
   );
 
+  const handleCopySizesDown = useCallback(() => {
+    onCopySizesDown?.(id);
+  }, [id, onCopySizesDown]);
+
   const handleAfterSliderChange = useCallback(() => {
     setSizes(getSliderSizes({ minSize, preferredSize, maxSize }));
   }, [minSize, maxSize, preferredSize, setSizes]);
@@ -275,26 +282,37 @@ export default function QualityProfileItemSize({
 
   return (
     <div className={styles.sizeLimit}>
-      {/* eslint-disable-next-line @typescript-eslint/ban-ts-comment */}
-      {/* @ts-ignore React version mismatch */}
-      <ReactSlider
-        className={styles.slider}
-        min={MIN}
-        max={SLIDER_MAX}
-        step={STEP_SIZE}
-        minDistance={3}
-        value={[sizes.minSize, sizes.preferredSize, sizes.maxSize]}
-        withTracks={true}
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore allowCross is still available in the version currently used
-        allowCross={false}
-        snapDragDisabled={true}
-        pearling={true}
-        renderThumb={thumbRenderer}
-        renderTrack={trackRenderer}
-        onChange={handleSliderChange}
-        onAfterChange={handleAfterSliderChange}
-      />
+      <div className={styles.sliderRow}>
+        {/* eslint-disable-next-line @typescript-eslint/ban-ts-comment */}
+        {/* @ts-ignore React version mismatch */}
+        <ReactSlider
+          className={styles.slider}
+          min={MIN}
+          max={SLIDER_MAX}
+          step={STEP_SIZE}
+          minDistance={3}
+          value={[sizes.minSize, sizes.preferredSize, sizes.maxSize]}
+          withTracks={true}
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          // @ts-ignore allowCross is still available in the version currently used
+          allowCross={false}
+          snapDragDisabled={true}
+          pearling={true}
+          renderThumb={thumbRenderer}
+          renderTrack={trackRenderer}
+          onChange={handleSliderChange}
+          onAfterChange={handleAfterSliderChange}
+        />
+
+        {onCopySizesDown ? (
+          <IconButton
+            className={styles.copySizesDown}
+            name={icons.CIRCLE_DOWN}
+            title={translate('CopySizesToBelow')}
+            onPress={handleCopySizesDown}
+          />
+        ) : null}
+      </div>
 
       <div className={styles.grid}>
         <div className={styles.column}>

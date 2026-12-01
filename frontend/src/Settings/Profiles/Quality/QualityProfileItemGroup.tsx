@@ -41,6 +41,7 @@ interface QualityProfileItemGroupProps {
   onItemGroupNameChange: (groupId: number, name: string) => void;
   onDeleteGroupPress: (groupId: number) => void;
   onSizeChange: (sizeChange: SizeChanged) => void;
+  onCopySizesDown?: (qualityId: number) => void;
   onMoveItem: (itemId: string, containerId: string, offset: number) => void;
   onMoveItemTo: (
     itemId: string,
@@ -65,6 +66,7 @@ function QualityProfileItemGroup({
   onItemAllowedChange,
   onItemGroupNameChange,
   onSizeChange,
+  onCopySizesDown,
   onMoveItem,
   onMoveItemTo,
 }: QualityProfileItemGroupProps) {
@@ -232,6 +234,7 @@ function QualityProfileItemGroup({
                 moveTargets={moveTargets}
                 onItemAllowedChange={onItemAllowedChange}
                 onSizeChange={onSizeChange}
+                onCopySizesDown={onCopySizesDown}
                 onMoveItem={onMoveItem}
                 onMoveItemTo={onMoveItemTo}
               />
