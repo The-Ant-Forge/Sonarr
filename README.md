@@ -7,7 +7,7 @@
 
 Sonarr is a PVR for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new episodes of your favorite shows and will grab, sort and rename them. It can also be configured to automatically upgrade the quality of files already downloaded when a better quality format becomes available.
 
-> **This is a personal development fork** based on the `v5-develop` branch of [Sonarr/Sonarr](https://github.com/Sonarr/Sonarr). It contains experimental changes spanning security, correctness, dependency modernization, and a new feature. See [Changes from upstream](#changes-from-upstream) below.
+> **This is a personal development fork** tracking the `develop` branch (v5) of [Sonarr/Sonarr](https://github.com/Sonarr/Sonarr), last synced 2026-12-01 (see [Spec-Upstream-Sync-2026-12.md](docs/Spec-Upstream-Sync-2026-12.md)). The frontend follows upstream unchanged apart from the fork UI features listed below; fork changes are otherwise backend-side. See [Changes from upstream](#changes-from-upstream) below.
 
 ## Changes from upstream
 
@@ -16,7 +16,7 @@ Sonarr is a PVR for Usenet and BitTorrent users. It can monitor multiple RSS fee
 - **Path traversal protection** — `FileSystemController` now validates and restricts path input to configured root folders, preventing arbitrary filesystem reads ([spec 6.1](docs/spec-code-review-260310.md))
 - **Secret leak fix** — ProwlProxy no longer logs API keys in error messages ([spec 18.3](docs/spec-code-review-260310.md))
 - **Credential privacy annotations** — `HostConfigResource` password fields now have `[Privacy]` attributes to prevent accidental exposure in API responses ([spec 6.2](docs/spec-code-review-260310.md))
-- **SignalR log sanitization** — Removed full message body logging from SignalR debug output ([spec 15.1](docs/spec-code-review-260310.md))
+- **MediaCover path traversal** — v3/v5 MediaCover endpoints reject file names containing path separators (including encoded backslashes), which upstream does not yet guard
 - **SSRF and auth/authz audit** — Comprehensive review confirming admin-trust model and CORS+API-key architecture are sound ([spec 18.1, 18.2](docs/spec-code-review-260310.md))
 
 ### Correctness and robustness
@@ -31,18 +31,20 @@ Sonarr is a PVR for Usenet and BitTorrent users. It can monitor multiple RSS fee
 - **WhereBuilder crash fix** — `GetMonitored()` query with bare boolean expression no longer crashes SQLite WhereBuilder
 - **Parser null reference fix** — `FindByTvdbId()` null result no longer causes crash in release parsing
 - **MediaInfoFormatter null guards** — Files where FFprobe returns null PrimaryAudioStream no longer crash during import
-- **Quality profile size UX** — Removed auto-adjustment feedback loops, added debounce for number inputs, better slider curve for AV1/x265, reduced max to 100 MiB/min
-- **Frontend initialization guard** — `window.Sonarr` access protected against race conditions ([spec 11.3](docs/spec-code-review-260310.md))
+- **Quality profile "copy sizes to all below"** — In Edit Sizes mode, copy one quality's min/preferred/max sizes to every quality listed beneath it (including grouped qualities)
 
 ### New feature: UnmonitorOnDownload
 
-- **Auto-unmonitor episodes on download** — Episodes are automatically unmonitored once downloaded or when a newly added series already has files on disk (e.g. from Overseerr). Ended series with all episodes present are fully unmonitored. See [Spec-UnMonitor.md](docs/Spec-UnMonitor.md)
+- **Auto-unmonitor episodes on download** — Episodes are automatically unmonitored once downloaded or when a newly added series already has files on disk (e.g. from Overseerr). Ended series with all episodes present are fully unmonitored. See [Spec-UnMonitor.md](docs/Spec-UnMonitor.md). Setting: Media Management → File Management → *Unmonitor on Download*
+- **Refresh monitored series only** — Optional (advanced) Media Management setting so the scheduled refresh skips unmonitored series
 
 ### Dependency modernization
 
-Removed **20+ frontend dependencies** by replacing with native browser APIs and inlined implementations. Upgraded all remaining dependencies to latest compatible versions. Full details in [Spec-Dependency-Update.md](docs/Spec-Dependency-Update.md).
+Backend dependencies are upgraded and some packages removed (Diacritical.Net, Microsoft.Data.SqlClient, System.Drawing.Common, IPAddressRange). Full details in [Spec-Dependency-Update.md](docs/Spec-Dependency-Update.md).
 
-**Removed packages** (replaced with native APIs):
+> **Frontend:** the fork previously removed 20+ frontend dependencies and upgraded the lint toolchain (list below). The 2026-12 sync adopted upstream's rewritten frontend (Vite, react-query) wholesale, so those frontend changes no longer apply — the frontend now uses upstream's dependencies and Yarn 1 lockfile as-is.
+
+**Historically removed frontend packages** (pre-2026-12 sync):
 - `copy-to-clipboard` → `navigator.clipboard.writeText()`
 - `react-text-truncate` → CSS `-webkit-line-clamp`
 - `react-lazyload` → native `loading="lazy"`
@@ -60,8 +62,7 @@ Removed **20+ frontend dependencies** by replacing with native browser APIs and 
 - `mobile-detect` → inlined userAgent regex (55KB saved)
 
 **Major upgrades:**
-- ESLint 8→9 (flat config), Prettier 2→3, Stylelint 15→17
-- NLog 5→6.1.2, Sentry SDK 5→6.3.0, `@sentry/browser` 7→10.47
+- NLog 5→6.1.2, Sentry SDK 5→6.3.0 (backend; `@sentry/browser` follows upstream)
 - Ical.Net 5, Selenium 4, RestSharp 114, NUnit 4, FluentAssertions 8
 - All NuGet and Yarn packages bumped to latest safe versions
 
@@ -74,7 +75,6 @@ A comprehensive 17-category code review covering security, correctness, and main
 - Removed dead code: stale polyfills, unused aliases, obsolete TODO markers
 - Resolved 30+ stale TODO/FIXME/HACK markers across backend and frontend
 - Triaged 7 stale `[Ignore]` test markers (fixed, removed, or documented)
-- Replaced abandoned `react-custom-scrollbars-2` with CSS-only scroller
 - Removed V3 backwards-compatibility fallback from V5 `ProviderControllerBase`
 
 ## Documentation

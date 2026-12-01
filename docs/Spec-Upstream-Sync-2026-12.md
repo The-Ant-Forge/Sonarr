@@ -53,6 +53,26 @@ tractable. Instead:
    Special Seasons filter) — decided per feature.
 4. Toolchain: re-apply pnpm/cooldown policy decisions as needed (upstream uses Yarn 1).
 
+#### Stage 2 outcome (2026-12-01)
+
+- `92a2e57328` — `frontend/`, `package.json`, `yarn.lock`, `vite.config.ts`, `index.html` replaced with
+  `upstream/develop`; our ESLint 9 flat config dropped for upstream's `frontend/.eslintrc.cjs`. Installed with
+  `yarn install --frozen-lockfile --ignore-scripts` (upstream lockfile last changed 2026-10-11, outside the
+  7-day cooldown). All 185 `stage2` ledger rows are covered by this replacement.
+- Toolchain decision: **stay on Yarn 1** (upstream's `packageManager` pin). Switching to pnpm would make
+  `package.json`/lockfile diverge on every future sync; the frozen lockfile already prevents new resolution.
+- Fork frontend commits: 33 were earlier upstream cherry-picks (already in the new UI, incl. Special Seasons
+  filter). Re-ported:
+  - `bcbcb4fb13` Media Management: *Unmonitor on Download*, *Refresh Monitored Series Only*
+  - `06fb26d952` Quality profile *Copy sizes to all qualities below*
+- Dropped (upstream equivalent or not worth the divergence): dependency removals (jQuery, polyfills,
+  react-custom-scrollbars-2, redux-localstorage, mobile-detect …), ESLint 9/Prettier 3/Stylelint 17,
+  `@sentry/browser` 10, size-editor UX tweaks (upstream now clamps on blur), grouped-quality size fix and
+  `SeriesSearchInput` fix (fixed upstream), SignalR debug-log redaction, init-failure guard, Twitter link removal.
+- Interim (pre-Stage-2) fixes `e046cbbfef`, `c9dbdf7768` brought forward upstream frontend for v5 contract
+  changes (queue `seasons`, parse `seasonNumbers`, queue `removalMethod`/`blocklistMethod`); superseded by the
+  wholesale replacement.
+
 ### Out of scope
 
 - CI-only commits (`.github/` workflows, issue/PR automation): this is a standalone repo and upstream's

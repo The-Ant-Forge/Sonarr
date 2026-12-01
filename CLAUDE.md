@@ -5,7 +5,7 @@ TV series collection manager for Usenet/BitTorrent. Users select shows via web U
 
 ## Architecture
 - **Backend**: C# .NET 10 (solution at `src/Sonarr.sln`)
-- **Frontend**: React/TypeScript with webpack (`frontend/src/`)
+- **Frontend**: React/TypeScript with Vite, react-query and zustand (`frontend/src/`) — tracks upstream `develop` as-is apart from a few re-ported fork UI features (see *Frontend policy*)
 - **API**: REST API v3 (`src/Sonarr.Api.V3/`) and v5 (`src/Sonarr.Api.V5/`)
 - **Database**: SQLite (migrations in `src/NzbDrone.Core/Datastore/`)
 
@@ -21,16 +21,17 @@ Core logic is in `NzbDrone.Core/`, APIs in `Sonarr.Api.V3/` (stable) and `Sonarr
 - Test projects mirror source (`NzbDrone.Core.Test/` tests `NzbDrone.Core/`)
 
 ## Prerequisites
-- **.NET 10 SDK** v10.0.203 (pinned in `global.json`; project targets `net10.0`)
+- **.NET 10 SDK** v10.0.404 (pinned in `global.json`; project targets `net10.0`). Upstream pins 10.0.300, which isn't installed here — keep our pin when cherry-picking SDK bumps
 - **Visual Studio 2022** v17.8+ or Rider (or VS Code with C# Dev Kit)
 - **Node.js 24.x** (upstream pins 20.x but we use 24 — works fine)
 - **Yarn 1.22.x** (Classic): `npm install -g yarn`
 
 ## Build & Run
 ```bash
-# Frontend
-yarn install
-yarn start        # dev server with hot reload
+# Frontend (Yarn 1 is pinned by upstream's packageManager field — staying on it keeps
+# yarn.lock syncable; frozen lockfile = no new resolution, so the cooldown isn't bypassed)
+yarn install --frozen-lockfile --ignore-scripts
+yarn start        # Vite dev server with hot reload
 yarn build        # production build → _output/UI/
 
 # Backend (console + libraries)
@@ -92,9 +93,18 @@ Web UI: http://localhost:9103 | API key: see `D:\Apps\Sonarr\config.xml`
 
 ## Linting (required before committing frontend changes)
 ```bash
+yarn typecheck    # regenerates *.module.css.d.ts, then tsc
 yarn lint --fix
 yarn stylelint "frontend/**/*.css" --config frontend/.stylelintrc --fix
 ```
+CSS modules are `*.module.css`; `composes:` paths are bare (`'Components/Link/Button.module.css'`), no webpack `~` prefix.
+
+## Frontend policy
+The frontend follows upstream wholesale (adopted in the 2026-12 sync). Fork UI changes are kept to a minimum so future syncs stay cheap. Current fork-only UI features:
+- Media Management → *Unmonitor on Download*, advanced *Refresh Monitored Series Only*
+- Quality profile Edit Sizes → *Copy sizes to all qualities below*
+
+When the backend renames/removes a v5 field or query parameter, the UI must change in the same sync — check `git diff <base>..HEAD -- 'src/Sonarr.Api.V5/**/*Resource.cs' 'src/Sonarr.Api.V5/**/*Controller.cs'` for removed members.
 
 ## Testing
 - NUnit for unit/integration/automation tests
@@ -157,7 +167,7 @@ Cherry-pick individual commits rather than merging/rebasing, as the histories ha
 
 ```bash
 git fetch upstream
-git log main..upstream/main --oneline         # review new commits
+git log HEAD..upstream/develop --oneline     # review new commits (upstream develop = v5)
 git cherry-pick <sha>                         # pick what we need
 ```
 
