@@ -138,6 +138,19 @@ namespace NzbDrone.Common.Extensions
             return false;
         }
 
+        // True when fileName is a bare file name (no directory separators or relative segments on any OS),
+        // so it can be safely combined with a trusted directory without escaping it.
+        public static bool IsBareFileName(this string fileName)
+        {
+            if (fileName.IsNullOrWhiteSpace() || fileName == "." || fileName == "..")
+            {
+                return false;
+            }
+
+            return fileName.IndexOfAny(new[] { '/', '\\' }) < 0 &&
+                   fileName.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
+        }
+
         private static readonly Regex WindowsPathWithDriveRegex = new Regex(@"^[a-zA-Z]:\\", RegexOptions.Compiled);
 
         public static bool IsPathValid(this string path, PathValidationType validationType)

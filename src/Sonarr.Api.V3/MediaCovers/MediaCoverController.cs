@@ -28,6 +28,12 @@ namespace Sonarr.Api.V3.MediaCovers
         [HttpGet(@"{seriesId:int}/{filename:regex((.+)\.(jpg|png|gif))}")]
         public IActionResult GetMediaCover(int seriesId, string filename)
         {
+            // Route values are percent-decoded (%5C -> '\'), so reject anything that isn't a bare file name
+            if (!filename.IsBareFileName())
+            {
+                return NotFound();
+            }
+
             var filePath = Path.Combine(_appFolderInfo.GetAppDataPath(), "MediaCover", seriesId.ToString(), filename);
 
             if (!_diskProvider.FileExists(filePath) || _diskProvider.GetFileSize(filePath) == 0)
