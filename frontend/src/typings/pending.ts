@@ -22,8 +22,11 @@ export interface Failure {
   infoLink: ValidationFailure['infoLink'];
   detailedDescription: ValidationFailure['detailedDescription'];
 
-  // TODO: Remove once consumers migrate to errorMessage
+  // TODO: Remove these renamed properties
+
   message: ValidationFailure['errorMessage'];
+  link: ValidationFailure['infoLink'];
+  detailedMessage: ValidationFailure['detailedDescription'];
 }
 
 export interface Pending<T> {
@@ -35,7 +38,8 @@ export interface Pending<T> {
 }
 
 export interface PendingField<T>
-  extends Field, Omit<Pending<T>, 'previousValue' | 'value'> {
+  extends Field,
+    Omit<Pending<T>, 'previousValue' | 'value'> {
   previousValue?: Field['value'];
 }
 

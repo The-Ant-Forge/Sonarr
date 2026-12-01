@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import styles from './CircularProgressBar.css';
+import styles from './CircularProgressBar.module.css';
 
 interface CircularProgressBarProps {
   className?: string;
@@ -55,7 +55,7 @@ function CircularProgressBar({
       return () => cancelAnimationFrame(raf.current);
     },
     // We only want to run this effect once
-
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   );
 

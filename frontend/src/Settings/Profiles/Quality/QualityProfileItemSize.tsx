@@ -1,38 +1,43 @@
 import React, { HTMLProps, useCallback, useRef, useState } from 'react';
 import ReactSlider from 'react-slider';
+import FormInputHelpText from 'Components/Form/FormInputHelpText';
 import NumberInput from 'Components/Form/NumberInput';
-import Label from 'Components/Label';
-import IconButton from 'Components/Link/IconButton';
 import Popover from 'Components/Tooltip/Popover';
-import { icons, kinds, tooltipPositions } from 'Helpers/Props';
+import { tooltipPositions } from 'Helpers/Props';
 import QualityDefinitionLimits from 'Settings/Quality/Definition/QualityDefinitionLimits';
 import { InputChanged } from 'typings/inputs';
+import { Failure } from 'typings/pending';
 import formatBytes from 'Utilities/Number/formatBytes';
 import roundNumber from 'Utilities/Number/roundNumber';
 import translate from 'Utilities/String/translate';
-import styles from './QualityProfileItemSize.css';
+import {
+  emptyItemFailures,
+  ItemFailures,
+  SizeField,
+} from './qualityProfileItemFailures';
+import styles from './QualityProfileItemSize.module.css';
 
 const MIN = 0;
-const MAX = 100;
+const MAX = 1000;
 const STEP_SIZE = 0.1;
-
-// Exponent for the slider power curve. Higher = more precision at low values.
-// 1.5 spreads the 0-20 MiB/min range (AV1/x265 territory) across ~30% of
-// the slider instead of ~5% with the old 1.1 exponent.
-const SLIDER_EXPONENT = 1.5;
-const SLIDER_MAX = roundNumber(Math.pow(MAX, 1 / SLIDER_EXPONENT));
+const MIN_DISTANCE = 3;
+const SIZE_GAP = 5;
+const SLIDER_MAX = roundNumber(Math.pow(MAX, 1 / 1.1));
+const SLIDER_PREFERRED_DEFAULT = SLIDER_MAX - MIN_DISTANCE;
 
 interface SizeProps {
-  minSize: number;
-  preferredSize: number;
-  maxSize: number;
-}
-
-export interface SizeChanged {
-  qualityId: number;
   minSize: number | null;
   preferredSize: number | null;
   maxSize: number | null;
+}
+
+export interface SizeChanged extends SizeProps {
+  qualityId: number;
+}
+
+interface PendingSizeChange {
+  field: SizeField;
+  sizes: SizeProps;
 }
 
 export interface QualityProfileItemSizeProps {
@@ -40,26 +45,109 @@ export interface QualityProfileItemSizeProps {
   minSize: number | null;
   preferredSize: number | null;
   maxSize: number | null;
+  failures?: ItemFailures;
   onSizeChange: (props: SizeChanged) => void;
-  onCopySizesDown?: (qualityId: number) => void;
 }
 
-function trackRenderer(props: HTMLProps<HTMLDivElement>) {
-  return <div {...props} className={styles.track} />;
+function trackRenderer({ key, ...props }: HTMLProps<HTMLDivElement>) {
+  return <div key={key} {...props} className={styles.track} />;
 }
 
-function thumbRenderer(props: HTMLProps<HTMLDivElement>) {
-  return <div {...props} className={styles.thumb} />;
+function thumbRenderer({ key, ...props }: HTMLProps<HTMLDivElement>) {
+  return <div key={key} {...props} className={styles.thumb} />;
 }
 
-function toSlider(value: number | null, defaultValue: number): number {
-  return roundNumber(
-    value ? Math.pow(value, 1 / SLIDER_EXPONENT) : defaultValue
-  );
+function getSliderValue(value: number | null, defaultValue: number): number {
+  const sliderValue =
+    value != null && value > 0 ? Math.pow(value, 1 / 1.1) : defaultValue;
+
+  return roundNumber(sliderValue);
 }
 
-function fromSlider(sliderValue: number): number {
-  return roundNumber(Math.pow(sliderValue, SLIDER_EXPONENT));
+function getSliderSizes({
+  minSize,
+  preferredSize,
+  maxSize,
+}: SizeProps): SizeProps {
+  return {
+    minSize: getSliderValue(minSize, MIN),
+    preferredSize: getSliderValue(preferredSize, SLIDER_PREFERRED_DEFAULT),
+    maxSize: getSliderValue(maxSize, SLIDER_MAX),
+  };
+}
+
+function adjustSizes(field: SizeField, sizes: SizeProps): SizeProps {
+  const { minSize, preferredSize, maxSize } = sizes;
+
+  if (field === 'minSize') {
+    const floor = roundNumber((minSize ?? MIN) + SIZE_GAP);
+    const newPreferredSize =
+      preferredSize == null ? null : Math.max(preferredSize, floor);
+
+    return {
+      minSize,
+      preferredSize: newPreferredSize,
+      maxSize:
+        maxSize == null
+          ? null
+          : Math.max(
+              maxSize,
+              roundNumber((newPreferredSize ?? floor) + SIZE_GAP)
+            ),
+    };
+  }
+
+  if (field === 'maxSize') {
+    if (maxSize == null) {
+      return sizes;
+    }
+
+    const ceiling = roundNumber(maxSize - SIZE_GAP);
+    const newPreferredSize =
+      preferredSize == null ? null : Math.min(preferredSize, ceiling);
+
+    return {
+      minSize:
+        minSize == null
+          ? null
+          : Math.min(
+              minSize,
+              roundNumber((newPreferredSize ?? ceiling) - SIZE_GAP)
+            ),
+      preferredSize: newPreferredSize,
+      maxSize,
+    };
+  }
+
+  if (preferredSize == null) {
+    return sizes;
+  }
+
+  return {
+    minSize:
+      minSize == null
+        ? null
+        : Math.min(minSize, roundNumber(preferredSize - SIZE_GAP)),
+    preferredSize,
+    maxSize:
+      maxSize == null
+        ? null
+        : Math.max(maxSize, roundNumber(preferredSize + SIZE_GAP)),
+  };
+}
+
+function renderFailures(failures: Failure[], isError: boolean) {
+  return failures.map((failure, index) => {
+    return (
+      <FormInputHelpText
+        key={`${isError ? 'error' : 'warning'}-${index}`}
+        text={failure.message}
+        isError={isError}
+        isWarning={!isError}
+        isCheckInput={false}
+      />
+    );
+  });
 }
 
 export default function QualityProfileItemSize({
@@ -67,158 +155,171 @@ export default function QualityProfileItemSize({
   minSize,
   maxSize,
   preferredSize,
+  failures = emptyItemFailures(),
   onSizeChange,
-  onCopySizesDown,
 }: QualityProfileItemSizeProps) {
-  const [sliderSizes, setSliderSizes] = useState<SizeProps>({
-    minSize: toSlider(minSize, MIN),
-    preferredSize: toSlider(preferredSize, SLIDER_MAX),
-    maxSize: toSlider(maxSize, SLIDER_MAX),
-  });
+  const [sizes, setSizes] = useState<SizeProps>(
+    getSliderSizes({ minSize, preferredSize, maxSize })
+  );
 
-  // Notify parent with null for "unlimited" (slider at max).
-  const emitChange = useCallback(
-    (min: number, pref: number, max: number) => {
+  const handleSliderChange = useCallback(
+    ([sliderMinSize, sliderPreferredSize, sliderMaxSize]: [
+      number,
+      number,
+      number
+    ]) => {
+      setSizes({
+        minSize: sliderMinSize,
+        preferredSize: sliderPreferredSize,
+        maxSize: sliderMaxSize,
+      });
+
       onSizeChange?.({
         qualityId: id,
-        minSize: min,
-        preferredSize: pref >= MAX ? null : pref,
-        maxSize: max >= MAX ? null : max,
+        minSize: roundNumber(Math.pow(sliderMinSize, 1.1)),
+        preferredSize:
+          sliderPreferredSize === SLIDER_PREFERRED_DEFAULT
+            ? null
+            : roundNumber(Math.pow(sliderPreferredSize, 1.1)),
+        maxSize:
+          sliderMaxSize === SLIDER_MAX
+            ? null
+            : roundNumber(Math.pow(sliderMaxSize, 1.1)),
       });
     },
-    [id, onSizeChange]
+    [id, setSizes, onSizeChange]
   );
 
-  // Slider drag: convert from slider scale, clamp min <= pref <= max.
-  const handleSliderChange = useCallback(
-    ([sMin, sPref, sMax]: [number, number, number]) => {
-      setSliderSizes({ minSize: sMin, preferredSize: sPref, maxSize: sMax });
-      emitChange(fromSlider(sMin), fromSlider(sPref), fromSlider(sMax));
+  const pendingChange = useRef<PendingSizeChange | null>(null);
+
+  const handleInputChange = useCallback(
+    (field: SizeField, value: number | null) => {
+      const newSizes = { minSize, preferredSize, maxSize, [field]: value };
+
+      pendingChange.current = { field, sizes: newSizes };
+      setSizes(getSliderSizes(newSizes));
+
+      onSizeChange?.({
+        qualityId: id,
+        ...newSizes,
+      });
     },
-    [setSliderSizes, emitChange]
+    [id, minSize, preferredSize, maxSize, setSizes, onSizeChange]
   );
 
-  // After slider release, sync slider thumbs to the canonical prop values.
-  const handleAfterSliderChange = useCallback(() => {
-    setSliderSizes({
-      minSize: toSlider(minSize, MIN),
-      preferredSize: toSlider(preferredSize, SLIDER_MAX),
-      maxSize: toSlider(maxSize, SLIDER_MAX),
+  const handleInputBlur = useCallback(() => {
+    if (!pendingChange.current) {
+      return;
+    }
+
+    const { field, sizes: newSizes } = pendingChange.current;
+    const adjustedSizes = adjustSizes(field, newSizes);
+
+    pendingChange.current = null;
+    setSizes(getSliderSizes(adjustedSizes));
+
+    onSizeChange?.({
+      qualityId: id,
+      ...adjustedSizes,
     });
-  }, [minSize, maxSize, preferredSize]);
+  }, [id, setSizes, onSizeChange]);
 
-  // Debounce timer for number inputs — lets you finish typing before
-  // clamping fires (e.g. changing 23 → 18 without "3" clamping mid-edit).
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const debouncedEmit = useCallback(
-    (min: number, pref: number, max: number) => {
-      if (debounceRef.current) {
-        clearTimeout(debounceRef.current);
-      }
-
-      debounceRef.current = setTimeout(() => {
-        emitChange(min, pref, max);
-      }, 500);
-    },
-    [emitChange]
-  );
-
-  // Number input handlers: update slider immediately for visual feedback,
-  // but debounce the clamping + parent notification by 500ms.
   const handleMinSizeChange = useCallback(
-    ({ value }: InputChanged<number>) => {
-      setSliderSizes((prev) => ({
-        ...prev,
-        minSize: toSlider(value, MIN),
-      }));
-
-      const newMin = value;
-      const newPref = Math.max(preferredSize ?? MAX, newMin);
-      const newMax = Math.max(maxSize ?? MAX, newPref);
-
-      debouncedEmit(newMin, newPref, newMax);
+    ({ value }: InputChanged<number | null>) => {
+      handleInputChange('minSize', value);
     },
-    [preferredSize, maxSize, debouncedEmit]
+    [handleInputChange]
   );
 
   const handlePreferredSizeChange = useCallback(
-    ({ value }: InputChanged<number>) => {
-      setSliderSizes((prev) => ({
-        ...prev,
-        preferredSize: toSlider(value, SLIDER_MAX),
-      }));
-
-      const newPref = value;
-      const newMin = Math.min(minSize ?? 0, newPref);
-      const newMax = Math.max(maxSize ?? MAX, newPref);
-
-      debouncedEmit(newMin, newPref, newMax);
+    ({ value }: InputChanged<number | null>) => {
+      handleInputChange('preferredSize', value);
     },
-    [minSize, maxSize, debouncedEmit]
+    [handleInputChange]
   );
 
   const handleMaxSizeChange = useCallback(
-    ({ value }: InputChanged<number>) => {
-      setSliderSizes((prev) => ({
-        ...prev,
-        maxSize: toSlider(value, SLIDER_MAX),
-      }));
-
-      const newMax = value;
-      const newPref = Math.min(preferredSize ?? MAX, newMax);
-      const newMin = Math.min(minSize ?? 0, newPref);
-
-      debouncedEmit(newMin, newPref, newMax);
+    ({ value }: InputChanged<number | null>) => {
+      handleInputChange('maxSize', value);
     },
-    [minSize, preferredSize, debouncedEmit]
+    [handleInputChange]
   );
 
-  const handleCopySizesDown = useCallback(() => {
-    onCopySizesDown?.(id);
-  }, [id, onCopySizesDown]);
+  const handleAfterSliderChange = useCallback(() => {
+    setSizes(getSliderSizes({ minSize, preferredSize, maxSize }));
+  }, [minSize, maxSize, preferredSize, setSizes]);
 
-  const minBytes = (minSize || 0) * 1024 * 1024;
+  const minBytes = (minSize ?? 0) * 1024 * 1024;
   const minSixty = `${formatBytes(minBytes * 60)}/${translate(
     'HourShorthand'
   )}`;
 
-  const preferredBytes = (preferredSize || 0) * 1024 * 1024;
+  const preferredBytes = (preferredSize ?? 0) * 1024 * 1024;
   const preferredSixty = preferredBytes
     ? `${formatBytes(preferredBytes * 60)}/${translate('HourShorthand')}`
     : translate('Unlimited');
 
-  const maxBytes = maxSize && maxSize * 1024 * 1024;
+  const maxBytes = maxSize == null ? null : maxSize * 1024 * 1024;
   const maxSixty = maxBytes
     ? `${formatBytes(maxBytes * 60)}/${translate('HourShorthand')}`
     : translate('Unlimited');
 
+  const allFailures = [
+    ...failures.errors.minSize,
+    ...failures.errors.preferredSize,
+    ...failures.errors.maxSize,
+    ...failures.warnings.minSize,
+    ...failures.warnings.preferredSize,
+    ...failures.warnings.maxSize,
+  ];
+
   return (
     <div className={styles.sizeLimit}>
+      {/* eslint-disable-next-line @typescript-eslint/ban-ts-comment */}
+      {/* @ts-ignore React version mismatch */}
       <ReactSlider
         className={styles.slider}
         min={MIN}
         max={SLIDER_MAX}
         step={STEP_SIZE}
-        minDistance={0}
-        value={[
-          sliderSizes.minSize,
-          sliderSizes.preferredSize,
-          sliderSizes.maxSize,
-        ]}
+        minDistance={3}
+        value={[sizes.minSize, sizes.preferredSize, sizes.maxSize]}
         withTracks={true}
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore allowCross is still available in the version currently used
+        allowCross={false}
         snapDragDisabled={true}
-        pearling={false}
+        pearling={true}
         renderThumb={thumbRenderer}
         renderTrack={trackRenderer}
         onChange={handleSliderChange}
         onAfterChange={handleAfterSliderChange}
       />
 
-      <div className={styles.sizes}>
-        <div>
+      <div className={styles.grid}>
+        <div className={styles.column}>
+          <span className={styles.caption}>{translate('Minimum')}</span>
+
+          <div className={styles.field}>
+            <NumberInput
+              className={styles.sizeInput}
+              name={`${id}.min`}
+              value={minSize ?? MIN}
+              min={MIN}
+              max={MAX - SIZE_GAP * 2}
+              step={0.1}
+              isFloat={true}
+              onChange={handleMinSizeChange}
+              onBlur={handleInputBlur}
+            />
+
+            <span className={styles.unit}>
+              MiB/{translate('MinuteShorthand')}
+            </span>
+          </div>
+
           <Popover
-            anchor={<Label kind={kinds.INFO}>{minSixty}</Label>}
+            anchor={<span className={styles.human}>{minSixty}</span>}
             title={translate('MinimumLimits')}
             body={
               <QualityDefinitionLimits
@@ -230,9 +331,29 @@ export default function QualityProfileItemSize({
           />
         </div>
 
-        <div>
+        <div className={styles.column}>
+          <span className={styles.caption}>{translate('Preferred')}</span>
+
+          <div className={styles.field}>
+            <NumberInput
+              className={styles.sizeInput}
+              name={`${id}.preferred`}
+              value={preferredSize ?? MAX - 5}
+              min={MIN + SIZE_GAP}
+              max={MAX - SIZE_GAP}
+              step={0.1}
+              isFloat={true}
+              onChange={handlePreferredSizeChange}
+              onBlur={handleInputBlur}
+            />
+
+            <span className={styles.unit}>
+              MiB/{translate('MinuteShorthand')}
+            </span>
+          </div>
+
           <Popover
-            anchor={<Label kind={kinds.SUCCESS}>{preferredSixty}</Label>}
+            anchor={<span className={styles.human}>{preferredSixty}</span>}
             title={translate('PreferredSize')}
             body={
               <QualityDefinitionLimits
@@ -244,13 +365,33 @@ export default function QualityProfileItemSize({
           />
         </div>
 
-        <div>
+        <div className={styles.column}>
+          <span className={styles.caption}>{translate('Maximum')}</span>
+
+          <div className={styles.field}>
+            <NumberInput
+              className={styles.sizeInput}
+              name={`${id}.max`}
+              value={maxSize ?? MAX}
+              min={MIN + SIZE_GAP * 2}
+              max={MAX}
+              step={0.1}
+              isFloat={true}
+              onChange={handleMaxSizeChange}
+              onBlur={handleInputBlur}
+            />
+
+            <span className={styles.unit}>
+              MiB/{translate('MinuteShorthand')}
+            </span>
+          </div>
+
           <Popover
-            anchor={<Label kind={kinds.WARNING}>{maxSixty}</Label>}
+            anchor={<span className={styles.human}>{maxSixty}</span>}
             title={translate('MaximumLimits')}
             body={
               <QualityDefinitionLimits
-                bytes={maxBytes}
+                bytes={maxBytes ?? 0}
                 message={translate('NoLimitForAnyRuntime')}
               />
             }
@@ -259,72 +400,16 @@ export default function QualityProfileItemSize({
         </div>
       </div>
 
-      <div className={styles.megabytesPerMinuteContainer}>
-        {onCopySizesDown ? (
-          <IconButton
-            className={styles.copySizesDown}
-            name={icons.CIRCLE_DOWN}
-            title={translate('CopySizesToBelow')}
-            onPress={handleCopySizesDown}
-          />
-        ) : null}
-
-        <div className={styles.megabytesPerMinute}>
-          <NumberInput
-            className={styles.sizeInput}
-            name={`${id}.min`}
-            value={minSize || MIN}
-            min={MIN}
-            max={MAX}
-            step={0.1}
-            isFloat={true}
-            // @ts-expect-error - Typings are too loose
-            onChange={handleMinSizeChange}
-          />
-          <Label kind={kinds.INFO}>
-            {translate('Minimum')} MiB/
-            {translate('MinuteShorthand')}
-          </Label>
+      {allFailures.length > 0 ? (
+        <div className={styles.failures}>
+          {renderFailures(failures.errors.minSize, true)}
+          {renderFailures(failures.errors.preferredSize, true)}
+          {renderFailures(failures.errors.maxSize, true)}
+          {renderFailures(failures.warnings.minSize, false)}
+          {renderFailures(failures.warnings.preferredSize, false)}
+          {renderFailures(failures.warnings.maxSize, false)}
         </div>
-
-        <div className={styles.megabytesPerMinute}>
-          <NumberInput
-            className={styles.sizeInput}
-            name={`${id}.preferred`}
-            value={preferredSize || MAX}
-            min={MIN}
-            max={MAX}
-            step={0.1}
-            isFloat={true}
-            // @ts-expect-error - Typings are too loose
-            onChange={handlePreferredSizeChange}
-          />
-
-          <Label kind={kinds.SUCCESS}>
-            {translate('Preferred')} MiB/
-            {translate('MinuteShorthand')}
-          </Label>
-        </div>
-
-        <div className={styles.megabytesPerMinute}>
-          <NumberInput
-            className={styles.sizeInput}
-            name={`${id}.max`}
-            value={maxSize || MAX}
-            min={MIN}
-            max={MAX}
-            step={0.1}
-            isFloat={true}
-            // @ts-expect-error - Typings are too loose
-            onChange={handleMaxSizeChange}
-          />
-
-          <Label kind={kinds.WARNING}>
-            {translate('Maximum')} MiB/
-            {translate('MinuteShorthand')}
-          </Label>
-        </div>
-      </div>
+      ) : null}
     </div>
   );
 }

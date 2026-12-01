@@ -1,4 +1,4 @@
-const UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+import { filesize } from 'filesize';
 
 function formatBytes(input: string | number) {
   const size = Number(input);
@@ -7,17 +7,10 @@ function formatBytes(input: string | number) {
     return '';
   }
 
-  if (size === 0) {
-    return '0 B';
-  }
-
-  const exponent = Math.min(
-    Math.floor(Math.log(Math.abs(size)) / Math.log(1024)),
-    UNITS.length - 1
-  );
-  const value = size / Math.pow(1024, exponent);
-
-  return `${value.toFixed(1)} ${UNITS[exponent]}`;
+  return `${filesize(size, {
+    base: 2,
+    round: 1,
+  })}`;
 }
 
 export default formatBytes;

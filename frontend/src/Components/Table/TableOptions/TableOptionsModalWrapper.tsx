@@ -3,10 +3,8 @@ import { LinkProps } from 'Components/Link/Link';
 import Column from '../Column';
 import TableOptionsModal, { TableOptionsModalProps } from './TableOptionsModal';
 
-interface TableOptionsModalWrapperProps extends Omit<
-  TableOptionsModalProps,
-  'isOpen' | 'onModalClose'
-> {
+interface TableOptionsModalWrapperProps
+  extends Omit<TableOptionsModalProps, 'isOpen' | 'onModalClose'> {
   columns: Column[];
   children: ReactElement<LinkProps>;
 }
@@ -16,14 +14,14 @@ function TableOptionsModalWrapper({
   children,
   ...otherProps
 }: TableOptionsModalWrapperProps) {
-  const [isTableOptionsModalOpen, setIsTableOptionsModalOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleTableOptionsPress = useCallback(() => {
-    setIsTableOptionsModalOpen(true);
+    setIsOpen(true);
   }, []);
 
   const handleTableOptionsModalClose = useCallback(() => {
-    setIsTableOptionsModalOpen(false);
+    setIsOpen(false);
   }, []);
 
   return (
@@ -34,7 +32,7 @@ function TableOptionsModalWrapper({
 
       <TableOptionsModal
         {...otherProps}
-        isOpen={isTableOptionsModalOpen}
+        isOpen={isOpen}
         columns={columns}
         onModalClose={handleTableOptionsModalClose}
       />

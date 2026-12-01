@@ -1,3 +1,4 @@
+import jdu from 'jdu';
 import React, { SyntheticEvent, useCallback, useState } from 'react';
 import {
   ChangeEvent,
@@ -47,17 +48,10 @@ function AutoCompleteInput({
 
   const handleSuggestionsFetchRequested = useCallback(
     ({ value: newValue }: SuggestionsFetchRequestedParams) => {
-      const lowerCaseValue = newValue
-        .normalize('NFKD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase();
+      const lowerCaseValue = jdu.replace(newValue).toLowerCase();
 
       const filteredValues = values.filter((v) => {
-        return v
-          .normalize('NFKD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .toLowerCase()
-          .includes(lowerCaseValue);
+        return jdu.replace(v).toLowerCase().includes(lowerCaseValue);
       });
 
       setSuggestions(filteredValues);

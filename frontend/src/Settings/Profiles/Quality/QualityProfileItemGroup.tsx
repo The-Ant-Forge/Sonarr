@@ -1,62 +1,88 @@
+import { CollisionPriority } from '@dnd-kit/abstract';
+import { useDragOperation } from '@dnd-kit/react';
+import { useSortable } from '@dnd-kit/react/sortable';
 import classNames from 'classnames';
 import React, { useCallback } from 'react';
-import { ConnectDragSource } from 'react-dnd';
 import CheckInput from 'Components/Form/CheckInput';
 import TextInput from 'Components/Form/TextInput';
-import Icon from 'Components/Icon';
 import Label from 'Components/Label';
 import IconButton from 'Components/Link/IconButton';
+import SortableHandle, {
+  SortableHandleOption,
+} from 'Components/Sortable/SortableHandle';
 import { icons } from 'Helpers/Props';
 import { InputChanged } from 'typings/inputs';
 import translate from 'Utilities/String/translate';
-import QualityProfileItemDragSource, {
-  DragMoveState,
-} from './QualityProfileItemDragSource';
+import QualityProfileItem from './QualityProfileItem';
+import { ItemFailures } from './qualityProfileItemFailures';
+import type { QualityProfileMoveTarget } from './QualityProfileItems';
 import { SizeChanged } from './QualityProfileItemSize';
+import {
+  groupContainerKey,
+  ROOT_CONTAINER,
+  rootCollisionDetector,
+} from './useQualityProfileDnd';
 import { QualityProfileQualityItem } from './useQualityProfiles';
-import styles from './QualityProfileItemGroup.css';
+import styles from './QualityProfileItemGroup.module.css';
 
 interface QualityProfileItemGroupProps {
-  dragRef: ConnectDragSource;
   mode?: string;
+  index: number;
   groupId: number;
   name: string;
   allowed: boolean;
   items: QualityProfileQualityItem[];
-  qualityIndex: string;
-  isDragging: boolean;
-  isDraggingUp: boolean;
-  isDraggingDown: boolean;
+  failuresByQualityId: Map<number, ItemFailures>;
+  isFirst: boolean;
+  isLast: boolean;
+  moveTargets: QualityProfileMoveTarget[];
   onGroupAllowedChange: (groupId: number, allowed: boolean) => void;
   onItemAllowedChange: (groupId: number, allowed: boolean) => void;
   onItemGroupNameChange: (groupId: number, name: string) => void;
   onDeleteGroupPress: (groupId: number) => void;
-  onDragMove: (drag: DragMoveState) => void;
-  onDragEnd: (didDrop: boolean) => void;
   onSizeChange: (sizeChange: SizeChanged) => void;
-  onCopySizesDown?: (qualityId: number) => void;
+  onMoveItem: (itemId: string, containerId: string, offset: number) => void;
+  onMoveItemTo: (
+    itemId: string,
+    sourceContainerId: string,
+    targetContainerId: string
+  ) => void;
 }
 
 function QualityProfileItemGroup({
-  dragRef,
   mode = 'default',
+  index,
   groupId,
   name,
   allowed,
   items,
-  qualityIndex,
-  isDragging,
-  isDraggingUp,
-  isDraggingDown,
+  failuresByQualityId,
+  isFirst,
+  isLast,
+  moveTargets,
   onDeleteGroupPress,
   onGroupAllowedChange,
   onItemAllowedChange,
   onItemGroupNameChange,
-  onDragMove,
-  onDragEnd,
   onSizeChange,
-  onCopySizesDown,
+  onMoveItem,
+  onMoveItemTo,
 }: QualityProfileItemGroupProps) {
+  const itemId = groupContainerKey(groupId);
+  const { ref, handleRef, isDragging } = useSortable({
+    id: itemId,
+    index,
+    group: ROOT_CONTAINER,
+    type: 'group',
+    accept: ['quality', 'group'],
+    collisionDetector: rootCollisionDetector,
+    collisionPriority:
+      mode === 'editGroups' ? CollisionPriority.Low : CollisionPriority.Normal,
+    disabled: mode === 'editSizes',
+  });
+
+  const { source } = useDragOperation();
+
   const handleAllowedChange = useCallback(
     ({ value }: InputChanged<boolean>) => {
       onGroupAllowedChange?.(groupId, value);
@@ -75,11 +101,24 @@ function QualityProfileItemGroup({
     onDeleteGroupPress?.(groupId);
   }, [groupId, onDeleteGroupPress]);
 
+  const moveOptions: SortableHandleOption[] = [
+    {
+      isDisabled: isFirst,
+      label: translate('MoveItemUp', { item: name }),
+      onPress: () => onMoveItem(itemId, ROOT_CONTAINER, -1),
+    },
+    {
+      isDisabled: isLast,
+      label: translate('MoveItemDown', { item: name }),
+      onPress: () => onMoveItem(itemId, ROOT_CONTAINER, 1),
+    },
+  ];
+
   return (
     <div
+      ref={ref}
       className={classNames(
         styles.qualityProfileItemGroup,
-        mode === 'editGroups' && styles.editGroups,
         mode === 'editSizes' && styles.editSizes,
         isDragging && styles.isDragging
       )}
@@ -91,6 +130,7 @@ function QualityProfileItemGroup({
               className={styles.deleteGroupButton}
               name={icons.UNGROUP}
               title={translate('Ungroup')}
+              aria-label={translate('Ungroup')}
               onPress={handleDeleteGroupPress}
             />
 
@@ -124,11 +164,13 @@ function QualityProfileItemGroup({
               </div>
 
               <div className={styles.groupQualities}>
-                {items
-                  .map(({ quality }) => {
-                    return <Label key={quality.id}>{quality.name}</Label>;
-                  })
-                  .reverse()}
+                {items.map(({ quality }) => {
+                  return (
+                    <Label key={quality.id} outline={true}>
+                      {quality.name}
+                    </Label>
+                  );
+                })}
               </div>
             </div>
           </label>
@@ -150,46 +192,51 @@ function QualityProfileItemGroup({
         ) : null}
 
         {mode === 'editSizes' ? null : (
-          <div ref={dragRef} className={styles.dragHandle}>
-            <Icon
-              className={styles.dragIcon}
-              name={icons.REORDER}
-              title={translate('Reorder')}
-            />
-          </div>
+          <SortableHandle
+            className={styles.dragHandle}
+            handleRef={handleRef}
+            label={name}
+            options={moveOptions}
+          />
         )}
       </div>
 
       {mode === 'default' ? null : (
-        <div className={mode === 'editGroups' ? styles.items : undefined}>
-          {items
-            .map((item, index) => {
-              const { quality, minSize, maxSize, preferredSize } = item;
+        <div
+          className={classNames(
+            mode === 'editGroups' && styles.items,
+            mode === 'editGroups' &&
+              source?.type === 'quality' &&
+              styles.isDragActive
+          )}
+        >
+          {items.map((subItem, subIndex) => {
+            const { quality, minSize, maxSize, preferredSize } = subItem;
 
-              return (
-                <QualityProfileItemDragSource
-                  key={quality.id}
-                  mode={mode}
-                  groupId={groupId}
-                  qualityId={quality.id}
-                  name={quality.name}
-                  allowed={allowed}
-                  minSize={minSize}
-                  maxSize={maxSize}
-                  preferredSize={preferredSize}
-                  qualityIndex={`${qualityIndex}.${index + 1}`}
-                  isDraggingUp={isDraggingUp}
-                  isDraggingDown={isDraggingDown}
-                  isInGroup={true}
-                  onItemAllowedChange={onItemAllowedChange}
-                  onDragMove={onDragMove}
-                  onDragEnd={onDragEnd}
-                  onSizeChange={onSizeChange}
-                  onCopySizesDown={onCopySizesDown}
-                />
-              );
-            })
-            .reverse()}
+            return (
+              <QualityProfileItem
+                key={quality.id}
+                mode={mode}
+                containerId={groupContainerKey(groupId)}
+                index={subIndex}
+                groupId={groupId}
+                qualityId={quality.id}
+                name={quality.name}
+                allowed={allowed}
+                minSize={minSize}
+                maxSize={maxSize}
+                preferredSize={preferredSize}
+                failures={failuresByQualityId.get(quality.id)}
+                isFirst={subIndex === 0}
+                isLast={subIndex === items.length - 1}
+                moveTargets={moveTargets}
+                onItemAllowedChange={onItemAllowedChange}
+                onSizeChange={onSizeChange}
+                onMoveItem={onMoveItem}
+                onMoveItemTo={onMoveItemTo}
+              />
+            );
+          })}
         </div>
       )}
     </div>

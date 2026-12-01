@@ -1,6 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import React, { useEffect } from 'react';
-import { Provider } from 'react-redux';
+import React from 'react';
 import {
   createBrowserRouter,
   createRoutesFromElements,
@@ -8,15 +7,10 @@ import {
   Route,
   RouterProvider,
 } from 'react-router-dom';
-import { Store } from 'redux';
 import Page from 'Components/Page/Page';
 import ApplyTheme from './ApplyTheme';
 import { appRouteElements } from './AppRoutes';
 import { queryClient } from './queryClient';
-
-interface AppProps {
-  store: Store;
-}
 
 function PageLayout() {
   return (
@@ -36,16 +30,10 @@ const router = createBrowserRouter(
   { basename: window.Sonarr.urlBase || undefined }
 );
 
-function App({ store }: AppProps) {
-  useEffect(() => {
-    document.title = window.Sonarr.instanceName;
-  }, []);
-
+function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <Provider store={store}>
-        <RouterProvider router={router} />
-      </Provider>
+      <RouterProvider router={router} />
     </QueryClientProvider>
   );
 }

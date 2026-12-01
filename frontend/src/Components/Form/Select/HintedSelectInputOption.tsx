@@ -3,12 +3,10 @@ import React from 'react';
 import EnhancedSelectInputOption, {
   EnhancedSelectInputOptionProps,
 } from './EnhancedSelectInputOption';
-import styles from './HintedSelectInputOption.css';
+import styles from './HintedSelectInputOption.module.css';
 
-interface HintedSelectInputOptionProps extends Omit<
-  EnhancedSelectInputOptionProps,
-  'isSelected'
-> {
+interface HintedSelectInputOptionProps
+  extends Omit<EnhancedSelectInputOptionProps, 'isSelected'> {
   value: string;
   hint?: React.ReactNode;
   isSelected?: boolean;

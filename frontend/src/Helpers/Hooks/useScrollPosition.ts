@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { useLocation, useNavigationType } from 'react-router';
 import { OnScroll } from 'Components/Scroller/Scroller';
-import scrollPositions from 'Store/scrollPositions';
+import scrollPositions from 'Helpers/scrollPositions';
 
 function useScrollPosition(key?: string) {
   const { pathname } = useLocation();
@@ -18,7 +18,7 @@ function useScrollPosition(key?: string) {
   }, [pathname, navigationType]);
 
   const initialScrollTop = useMemo(
-    () => (key && navigationType === 'POP' ? (scrollPositions[key] ?? 0) : 0),
+    () => (key && navigationType === 'POP' ? scrollPositions[key] ?? 0 : 0),
     [key, navigationType]
   );
 

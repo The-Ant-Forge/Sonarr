@@ -1,18 +1,20 @@
+import moment from 'moment-timezone';
 import React, { useCallback, useEffect, useState } from 'react';
 import { saveDimensions, useAppValue } from 'App/appStore';
 import AppUpdatedModal from 'App/AppUpdatedModal';
-import ColorImpairedContext from 'App/ColorImpairedContext';
 import ConnectionLostModal from 'App/ConnectionLostModal';
 import SignalRListener from 'Components/SignalRListener';
 import AuthenticationRequiredModal from 'FirstRun/AuthenticationRequiredModal';
 import useAppPage from 'Helpers/Hooks/useAppPage';
 import { useUiSettingsValues } from 'Settings/UI/useUiSettings';
 import { useSystemStatusData } from 'System/Status/useSystemStatus';
+import translate from 'Utilities/String/translate';
 import ErrorPage from './ErrorPage';
 import PageHeader from './Header/PageHeader';
 import LoadingPage from './LoadingPage';
+import { MAIN_CONTENT_ID } from './PageContent';
 import PageSidebar from './Sidebar/PageSidebar';
-import styles from './Page.css';
+import styles from './Page.module.css';
 
 interface PageProps {
   children: React.ReactNode;
@@ -28,14 +30,10 @@ function Page({ children }: PageProps) {
   const [isConnectionLostModalOpen, setIsConnectionLostModalOpen] =
     useState(false);
 
-  const { enableColorImpairedMode } = useUiSettingsValues();
+  const { timeZone } = useUiSettingsValues();
   const { authentication } = useSystemStatusData();
 
   const authenticationEnabled = authentication !== 'none';
-
-  const handleUpdatedModalClose = useCallback(() => {
-    setIsUpdatedModalOpen(false);
-  }, []);
 
   const handleResize = useCallback(() => {
     saveDimensions({
@@ -64,6 +62,17 @@ function Page({ children }: PageProps) {
     }
   }, [isUpdated]);
 
+  useEffect(() => {
+    try {
+      moment.tz.setDefault(timeZone);
+    } catch (error) {
+      console.error(
+        `Error converting to timezone ${timeZone}. Using system timezone.`,
+        error
+      );
+    }
+  }, [timeZone]);
+
   if (hasError || !isLocalStorageSupported) {
     return (
       <ErrorPage
@@ -79,28 +88,27 @@ function Page({ children }: PageProps) {
   }
 
   return (
-    <ColorImpairedContext.Provider value={enableColorImpairedMode}>
-      <div className={styles.page}>
-        <SignalRListener />
+    <div className={styles.page}>
+      <SignalRListener />
 
-        <PageHeader />
+      <a className={styles.skipLink} href={`#${MAIN_CONTENT_ID}`}>
+        {translate('SkipToMainContent')}
+      </a>
 
-        <div className={styles.main}>
-          <PageSidebar />
+      <PageHeader />
 
-          {children}
-        </div>
+      <div className={styles.main}>
+        <PageSidebar />
 
-        <AppUpdatedModal
-          isOpen={isUpdatedModalOpen}
-          onModalClose={handleUpdatedModalClose}
-        />
-
-        <ConnectionLostModal isOpen={isConnectionLostModalOpen} />
-
-        <AuthenticationRequiredModal isOpen={!authenticationEnabled} />
+        {children}
       </div>
-    </ColorImpairedContext.Provider>
+
+      <AppUpdatedModal isOpen={isUpdatedModalOpen} />
+
+      <ConnectionLostModal isOpen={isConnectionLostModalOpen} />
+
+      <AuthenticationRequiredModal isOpen={!authenticationEnabled} />
+    </div>
   );
 }
 

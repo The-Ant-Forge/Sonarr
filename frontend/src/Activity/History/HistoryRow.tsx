@@ -20,9 +20,10 @@ import { useSingleSeries } from 'Series/useSeries';
 import { CustomFormat } from 'Settings/CustomFormats/CustomFormats/useCustomFormats';
 import { HistoryData, HistoryEventType } from 'typings/History';
 import formatCustomFormatScore from 'Utilities/Number/formatCustomFormatScore';
+import translate from 'Utilities/String/translate';
 import HistoryDetailsModal from './Details/HistoryDetailsModal';
 import HistoryEventTypeCell from './HistoryEventTypeCell';
-import styles from './HistoryRow.css';
+import styles from './HistoryRow.module.css';
 
 interface HistoryRowProps {
   id: number;
@@ -78,6 +79,8 @@ function HistoryRow(props: HistoryRowProps) {
     return null;
   }
 
+  const detailsLabel = translate('DetailsForTitle', { title: sourceTitle });
+
   return (
     <TableRow>
       {columns.map((column) => {
@@ -101,6 +104,7 @@ function HistoryRow(props: HistoryRowProps) {
           return (
             <TableRowCell key={name}>
               <SeriesTitleLink
+                seriesId={series.id}
                 titleSlug={series.titleSlug}
                 title={series.title}
               />
@@ -133,7 +137,6 @@ function HistoryRow(props: HistoryRowProps) {
                 episodeEntity={episodeEntities.EPISODES}
                 seriesId={series.id}
                 episodeTitle={episode.title}
-                showOpenSeriesButton={true}
               />
             </TableRowCell>
           );
@@ -221,7 +224,13 @@ function HistoryRow(props: HistoryRowProps) {
         if (name === 'details') {
           return (
             <TableRowCell key={name} className={styles.details}>
-              <IconButton name={icons.INFO} onPress={handleDetailsPress} />
+              <IconButton
+                name={icons.INFO}
+                title={detailsLabel}
+                aria-label={detailsLabel}
+                size={16}
+                onPress={handleDetailsPress}
+              />
             </TableRowCell>
           );
         }

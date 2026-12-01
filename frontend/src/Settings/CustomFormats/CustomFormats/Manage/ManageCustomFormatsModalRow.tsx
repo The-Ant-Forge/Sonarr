@@ -11,7 +11,7 @@ import { SelectStateInputProps } from 'typings/props';
 import translate from 'Utilities/String/translate';
 import EditCustomFormatModal from '../EditCustomFormatModal';
 import { CustomFormat, useDeleteCustomFormat } from '../useCustomFormats';
-import styles from './ManageCustomFormatsModalRow.css';
+import styles from './ManageCustomFormatsModalRow.module.css';
 
 interface ManageCustomFormatsModalRowProps {
   id: number;
@@ -34,6 +34,8 @@ function ManageCustomFormatsModalRow({
 
   const [isDeleteCustomFormatModalOpen, setIsDeleteCustomFormatModalOpen] =
     useState(false);
+
+  const editLabel = translate('EditCustomFormatName', { name });
 
   const handleSelectedChange = useCallback(
     ({ id, value, shiftKey }: SelectStateInputProps) => {
@@ -80,6 +82,8 @@ function ManageCustomFormatsModalRow({
       <TableRowCell className={styles.actions}>
         <IconButton
           name={icons.EDIT}
+          title={editLabel}
+          aria-label={editLabel}
           onPress={handleEditCustomFormatModalOpen}
         />
       </TableRowCell>

@@ -1,18 +1,27 @@
-const ua = window.navigator.userAgent;
+import MobileDetect from 'mobile-detect';
+
+const mobileDetect = new MobileDetect(window.navigator.userAgent);
 
 export function isMobile() {
-  return /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-    ua
-  );
+  return mobileDetect.mobile() != null;
 }
 
 export function isIOS() {
-  return (
-    /iPad|iPhone|iPod/.test(ua) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-  );
+  return mobileDetect.is('iOS');
 }
 
 export function isFirefox() {
-  return ua.toLowerCase().indexOf('firefox/') >= 0;
+  return window.navigator.userAgent.toLowerCase().indexOf('firefox/') >= 0;
+}
+
+export function isCrossOriginFrame() {
+  if (window.self === window.top) {
+    return false;
+  }
+
+  try {
+    return window.top?.location.origin !== window.location.origin;
+  } catch {
+    return true;
+  }
 }

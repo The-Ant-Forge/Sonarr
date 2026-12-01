@@ -9,7 +9,7 @@ import { SelectStateInputProps } from 'typings/props';
 import padNumber from 'Utilities/Number/padNumber';
 import translate from 'Utilities/String/translate';
 import Icon from '../../Components/Icon';
-import styles from './SelectEpisodeRow.css';
+import styles from './SelectEpisodeRow.module.css';
 
 function getWarningMessage(
   unverifiedSceneNumbering: boolean,

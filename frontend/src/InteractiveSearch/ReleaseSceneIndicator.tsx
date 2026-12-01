@@ -8,7 +8,7 @@ import Popover from 'Components/Tooltip/Popover';
 import { icons, tooltipPositions } from 'Helpers/Props';
 import formatSeasonNumbers from 'Season/formatSeasonNumbers';
 import translate from 'Utilities/String/translate';
-import styles from './ReleaseSceneIndicator.css';
+import styles from './ReleaseSceneIndicator.module.css';
 
 function formatReleaseNumber(
   seasonNumbers: number[],
@@ -31,6 +31,7 @@ function formatReleaseNumber(
         absoluteEpisodeNumbers[absoluteEpisodeNumbers.length - 1]
       }`;
     }
+
     return absoluteEpisodeNumbers[0];
   }
 
@@ -130,6 +131,7 @@ function ReleaseSceneIndicator(props: ReleaseSceneIndicatorProps) {
         {translate('ReleaseSceneIndicatorUnknownMessage')}
       </div>
     );
+
     if (sceneOrigin === 'unknown') {
       messages.push(
         <div key="origin">
@@ -151,6 +153,7 @@ function ReleaseSceneIndicator(props: ReleaseSceneIndicatorProps) {
     if (!isMixed && !isUnknown) {
       level = styles.levelNotRequested;
     }
+
     if (mappedNumber) {
       messages.push(
         <div key="not-requested">
