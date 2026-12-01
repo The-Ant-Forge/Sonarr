@@ -2,7 +2,14 @@
 
 ## Known Issues
 
-_No known test failures. All 5,682 unit tests passing as of 2026-05-27 (after upstream cherry-pick sweep)._
+_6,656 unit tests passing as of 2026-12-01 (after upstream v5 sync Stage 1). One environment-dependent failure: `MoveFolder_should_rename_caseinsensitive_folder` (Common) — also fails on the pre-sync baseline on this machine._
+
+## Upstream v5 Sync (`docs/Spec-Upstream-Sync-2026-12.md`)
+
+- [x] Stage 1 — backend: 365 upstream commits applied on `upstream-sync-2026-12` (ledger: `docs/Upstream-Sync-2026-12-Ledger.tsv`)
+- [ ] Deploy Stage 1 to `D:\Apps\Sonarr` (back up `sonarr.db` first — migrations 231–241 run) and smoke-test via Seerr
+- [ ] Stage 2 — adopt upstream frontend wholesale (Vite, react-query, v5 redesign) and re-port fork UI features
+- [ ] Merge `upstream-sync-2026-12` into `v5-develop`, retag
 
 ### Resolved Issues
 
