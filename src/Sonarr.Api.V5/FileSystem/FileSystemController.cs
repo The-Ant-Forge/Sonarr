@@ -42,7 +42,7 @@ public class FileSystemController : Controller
     {
         if (!ValidatePath(path))
         {
-            return TypedResults.Ok((object)new { type = "folder" });
+            return TypedResults.Ok(new FileSystemTypeResource { Type = FileSystemEntityType.Folder });
         }
 
         if (_diskProvider.FileExists(path))
