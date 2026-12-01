@@ -1,0 +1,600 @@
+upstream_sha	date	class	outcome	subject	resolution_note
+0e5ccbebc7	2026-03-16	B	picked	Multiple Translations updated by Weblate	
+e56dd15928	2026-03-16	B	picked	Automated API Docs update	
+d7769866c7	2026-03-16	M	previously-applied	Improve validation and test skipping in v5 API	
+7a455dd0f8	2026-03-16	F	previously-applied	Use react-query for Indexers Options	
+fbb70519b1	2026-03-16	F	previously-applied	Use react-query for Indexers Flags	
+3fec81ad44	2026-03-16	B	resolved	Bump .NET to 10.0.5	kept fork versions (already on newer .NET 10.0.8 / forked deps)
+0953e9c198	2026-03-16	CI	skipped-ci	Bump github actions	
+e4173077dc	2026-04-12	B	picked	Multiple Translations updated by Weblate	
+caeb31df28	2026-04-12	B	picked	Automated API Docs update	
+0a76d7789e	2026-04-12	F	stage2	Fixed: Season action menu not working after switching from desktop to mobile	
+01fcc160dd	2026-04-12	F	stage2	Fanart not rendering on series details page	
+9a0e23a93f	2026-04-12	M	previously-applied	Load initial paths for file browser	
+c07dbef2c4	2026-04-12	F	stage2	Display protocol for download clients in UI	
+a1260fa5f4	2026-04-12	F	stage2	Display protocol for indexers in UI	
+536d292838	2026-04-12	F	stage2	Prevent duplicating providers when adding a new provider	
+b0fac1529d	2026-04-12	F	previously-applied	Use react-query for Import List Exclusions	
+2b3f0d837d	2026-04-12	B	empty-resolved	Bump FFprobe to 8.1.0	kept newer fork FFprobe 8.1.1
+1449b81525	2026-04-12	B	empty-resolved	Bump Microsoft.Data.SqlClient and System.Data.SQLite	fork removed dead Microsoft.Data.SqlClient; kept newer versions
+33a5ccd794	2026-04-20	B	empty	Bump MailKit to 4.16.0	
+ffaaf5270d	2026-04-20	M	picked	New: Screen reader Accessibility Improvements	
+10192460ac	2026-04-20	B	picked	Automated API Docs update	
+c6f394ccd7	2026-04-20	M	picked	New: Average Size per Episode column on Series list	
+bf46ea8ffe	2026-04-20	B	picked	Multiple Translations updated by Weblate	
+24d780b77f	2026-04-20	B	resolved	Bump .NET to 10.0.6	kept newer fork .NET 10.0.8 versions
+e8e31def9b	2026-04-20	M	previously-applied	New: Special Seasons filtering for Wanted Missing	
+5c5b53d341	2026-04-20	M	resolved	New: Filter series by episode file quality	kept fork DISTINCT string_agg + GetMonitored(); added upstream quality column/method
+6131f1debd	2026-04-20	B	empty	Fix getting series by alias title and year	
+62e5078aeb	2026-04-20	F	stage2	Refetch page after clearing blocklist and refreshing events	
+f33abc7b85	2026-04-20	F	stage2	Fix 'All' filter for calendar page	
+92f4354d76	2026-04-20	F	stage2	Fix series ending year on details page	
+2d08abde81	2026-04-20	B	empty	Bump Microsoft.AspNetCore.Cryptography.KeyDerivation to 10.0.6	
+92334b3fb9	2026-04-24	B	picked	Multiple Translations updated by Weblate	
+f4a160cb29	2026-04-24	B	previously-applied	TypedResults for API v5 endpoints	
+91c8d9fa50	2026-04-24	B	previously-applied	Bump .NET to 10.0.7	
+b3e815e341	2026-04-24	M	previously-applied	Default to `und` for audio streams with no language tag	
+0826686dd7	2026-04-24	F	stage2	Fix loading Map objects on older browsers	
+710a6ea078	2026-04-24	CI	skipped-ci	Auto close stale Draft PRs	
+39f043a96c	2026-04-24	M	resolved	New: Filter series by episode release types	kept DISTINCT string_agg (matches upstream final)
+1c34977841	2026-04-24	B	previously-applied	Produce distinct values in aggregated series stats from Postgres	
+510cbe54e8	2026-04-24	F	previously-applied	Prevent duplicated items in state on create	
+12d318009e	2026-05-10	B	picked	Multiple Translations updated by Weblate	
+20c72abf5e	2026-05-10	B	picked	Automated API Docs update	
+16f9344e2a	2026-05-10	CI	skipped-ci	Bump ghcr.io/devcontainers/features/node from 1.7.1 to 2.0.0	
+9905637db1	2026-05-10	B	resolved	Bump Ical.Net to 5.2.1	kept fork local-date all-day iCal events; took upstream serializer null handling
+4f12057e70	2026-05-10	F	stage2	Generate calendar feed link with V5 API	
+e25ce88072	2026-05-10	CI	skipped-ci	Comment on PRs that target the wrong branch	
+e1f6c091ac	2026-05-10	F	stage2	Add missing new series to state	
+8ede7b593e	2026-05-10	B	picked	Add missing TypedResults	
+d39e597a77	2026-05-10	CI	skipped-ci	Bump github actions	
+c52f5a3b11	2026-05-10	B	picked	Enable Call async methods when in an async method	
+89d4d3f70a	2026-05-10	B	previously-applied	Bump NUnit to 4.5.1	
+0cd2f06a76	2026-05-10	B	empty	Bump FluentAssertions to 7.2.2	
+3a1aa12008	2026-05-10	B	empty	Remove deprecated fallback to body ID from API v5	
+a12872a9bb	2026-05-10	B	resolved	Improve nullable analysis for IsNullOrWhiteSpace and IsNotNullOrWhiteSpace	kept both usings
+537bef707b	2026-05-10	B	empty	Bump FFprobe to 8.1.1	
+61770bb7d6	2026-05-10	F	stage2	Increase width on actions column for episode file details	
+0ebda892bc	2026-05-10	F	previously-applied	Use react-query for Auto Tagging	
+51768fe8ec	2026-05-13	B	picked	Automated API Docs update	
+fa1e696f47	2026-05-13	F	stage2	Bump fontawesome, lodash, qs, babel, core-js and postcss	
+9cb8eb9f20	2026-05-13	B	picked	Bump .NET to 10.0.8	
+0ea943cdb5	2026-05-13	M	picked	New: Allow bypassing authentication for Localhost	
+b4b4157318	2026-05-16	F	previously-applied	Upgrade React Router from v5 to v7	
+e5aefc474e	2026-05-16	B	picked	Multiple Translations updated by Weblate	
+ba7b6b0394	2026-05-16	F	previously-applied	Use react-query for Import List Options	
+75d1a9588d	2026-05-16	F	previously-applied	Use react-query for Import Lists	
+e79077d5fd	2026-05-16	B	picked	New: Optional end-to-end encryption setting for Pushover	
+b81de85706	2026-05-16	B	previously-applied	Add logging when searching for recently aired episodes after refresh	
+388ba2dfd9	2026-05-16	B	previously-applied	Improve HTTP file mappers	
+3a487c1f1a	2026-05-16	F	stage2	Display external ID only for main series link group and update Trakt link	
+dfb157382b	2026-05-16	B	picked	Automated API Docs update	
+4a5ae9d744	2026-05-21	B	picked	Multiple Translations updated by Weblate	
+109a4c22ba	2026-05-21	M	picked	Improve error handling for quality profile size limits	
+2b127e7a0f	2026-05-21	F	stage2	Increase border-radius for medium and large labels	
+06aa7d570d	2026-05-21	F	previously-applied	Use react-query for Custom Formats	
+90f5d9713b	2026-05-21	B	picked	New: Send Manual Interaction event for Potentially Dangerous Extensions that aren't failed	
+d75ebf93a7	2026-05-21	F	stage2	Fix vertical alignment for ratings on series table	
+31ecc075aa	2026-05-21	F	stage2	Simplify sort and filtering predicates for series	
+9bed77c68d	2026-05-21	F	previously-applied	Avoid mutation for react-query data	
+b71955c8e0	2026-05-21	B	picked	Create styles.css for integration tests once	
+606009b196	2026-05-21	CI	skipped-ci	Skip branch check for PRs against redesign branch	
+7c41dcbe23	2026-05-21	CI	skipped-ci	Run build for PRs against redesign branch	
+087ea79867	2026-05-25	B	picked	Multiple Translations updated by Weblate	
+f334bbb4d9	2026-05-25	F	stage2	New: Allow Actions column to be reordered in tables	
+fb7f3badd3	2026-05-25	F	stage2	Fix modals on iOS	
+ed1d92c50e	2026-05-25	F	previously-applied	Use react-query for Delay Profiles	
+37746a8260	2026-05-25	O	picked	Update contributing information	
+242d9e1ebd	2026-05-25	B	picked	Multiple Translations updated by Weblate	
+444c5cb31c	2026-05-25	B	picked	Automated API Docs update	
+53ea2f847a	2026-05-29	B	picked	Multiple Translations updated by Weblate	
+fe7d8e1218	2026-05-29	F	stage2	Enforce new lines around multi-line blocks	
+4642d1a7a2	2026-05-29	B	picked	Reuse authentification cookies for qBittorrent calls	
+a1abe179a5	2026-05-29	B	picked	Fix calculating custom score using renamed filename before manual importing	
+d3d949d7d4	2026-05-29	CI	skipped-ci	Update contributing information	
+64105f98a0	2026-05-30	B	picked	Fixed: Importing multiple extra files with the same extension	
+1825cda1dc	2026-05-30	B	picked	Add v5 Download Client Options endpoints	
+d04e29967f	2026-05-30	F	stage2	Use react-query for Download Client options	
+114a379078	2026-05-30	B	picked	Add v5 Download Client endpoints	
+7be32b0c65	2026-05-30	M	picked	Use react-query for Download Clients	
+ba9d00c8e6	2026-05-30	B	picked	New: Add custom headers to Ntfy.sh connection	
+96ed1015f1	2026-05-30	CI	skipped-ci	Bump github actions	
+1915ec281c	2026-05-30	B	picked	Multiple Translations updated by Weblate	
+98202ad7a6	2026-06-06	B	picked	Multiple Translations updated by Weblate	
+94a8b673cc	2026-06-06	B	picked	Automated API Docs update	
+846872a6b0	2026-06-06	B	picked	Fallback matching grabbed/blocklisted releases by info URL in Interactive Search	
+43797d65c8	2026-06-06	M	picked	Fix marking as failed for grabbed history events	
+1de3fb9663	2026-06-06	B	picked	Fixed: Loading eligible pending releases on when RSS sync runs	
+07af80c503	2026-06-06	B	picked	New: Support for VVC/H266 in media info	
+547cd5b483	2026-06-06	B	picked	New: Support for parsing release titles with H.266	
+edba5ce84c	2026-06-06	B	picked	Fix filename builder for files without streams	
+3e1de5fcf6	2026-06-06	B	picked	Fix invalid season error when season number is not yet defined in manual import	
+30b35764c7	2026-06-06	B	picked	Fixed: Basic auth for qBittorrent	
+c45015c837	2026-06-20	B	picked	Multiple Translations updated by Weblate	
+be3b015b9a	2026-06-20	F	stage2	Clean up signalR	
+8a68c860a1	2026-06-20	F	stage2	Convert CaptchaInput to React Query	
+e13e1e6d79	2026-06-20	F	stage2	Refactor and clean up old dispatches	
+0460281f57	2026-06-20	F	stage2	Goodbye Redux	
+1cd5bc2e6d	2026-06-20	B	picked	Fix parsing already imported items from download clients	
+5ef066352f	2026-06-20	B	picked	Fix parsing Celdra as release group	
+b268b5ecfa	2026-06-20	B	picked	Bump .NET to 10.0.9	
+7e7d6ac1db	2026-06-20	B	picked	Bump FFprobe to 8.1.2	
+56931254b1	2026-06-20	B	picked	Fix log message for MinCustomFormatScore rejection	
+500b430d24	2026-06-20	CI	skipped-ci	Improve incomplete issues and autopilot PR handling	
+519dfa2c8c	2026-06-20	CI	skipped-ci	Remove issue from template if there is no issue	
+d2f4f2d03d	2026-06-20	M	picked	New: Custom Filters for Wanted Missing and Cutoff Unmet	
+eb489728db	2026-06-20	CI	skipped-ci	Switch dotnet devcontainer to base version	
+3d7c1b7050	2026-06-20	F	stage2	Bump use-debounce to 10.1.1	
+59c4aee046	2026-06-20	F	stage2	Debounce quality profile score changes	
+ad661cc76c	2026-06-20	B	picked	Fixed: Exclude streaming extensions for probing media info	
+3e2c1a89c0	2026-06-20	CI	skipped-ci	Skip autopilot for Translations PR and use PAT	
+5392d61b4d	2026-06-20	CI	skipped-ci	Follow PR template for API docs PRs	
+49df353fa1	2026-06-21	M	picked	New: Statistics Page	
+a332cc0e3c	2026-07-04	B	picked	Multiple Translations updated by Weblate	
+62d3b0a749	2026-07-04	B	picked	Automated API Docs update	
+60d1d84934	2026-07-04	M	picked	Add label to settings cards for screen readers	
+a309d04fc4	2026-07-04	M	picked	Add label to table selection checkboxes for screen readers	
+5821e40d49	2026-07-04	B	picked	Fixed: Improve media info in Kodi metadata	
+61a73d04f5	2026-07-04	B	picked	Fixed: Parse DTS-HD MA + DTS:X as DTS-X in media info	
+c4c1492057	2026-07-04	F	stage2	Fix select inputs not working on mobile	
+67a39a3a86	2026-07-04	M	picked	Add additional information for CustomFormat:FormatName naming token	
+6d5ef6ddb0	2026-07-04	B	picked	Fix tooltip for existing episodes monitoring	
+95c42a92b9	2026-07-04	M	resolved	Fixed: Slow monitoring changes on series with many episodes	kept fork SetFileId(unmonitor) for cutoff-met unmonitoring; CS0618 pragma for fork-obsoleted LatestSeason; took upstream EpisodeMonitoredService
+f9e18a7c44	2026-07-04	B	picked	Fixed: Validate source and resolution specifications	
+6b158b6605	2026-07-12	B	picked	Multiple Translations updated by Weblate	
+4d0e36ab79	2026-07-12	F	stage2	Add label to icon-only settings actions	
+71d9a5d57b	2026-07-12	F	stage2	Add labels to episode statuses	
+5215d73841	2026-07-12	F	stage2	Bump npm packages to address alerts	
+9a94807a1c	2026-07-12	B	picked	Fixed: Error when fetching non-existing tags in import script	
+df2b0af4ec	2026-07-17	B	picked	Multiple Translations updated by Weblate	
+2f9e12a579	2026-07-17	B	picked	Fixed: Re-grabbing a torrent that was already imported should re-import	
+ce4676f8af	2026-07-17	B	picked	Bump .NET to 10.0.10	
+e8cac84c22	2026-07-17	B	picked	Fix malformed cookie test	
+aea7ea7438	2026-07-17	B	picked	Send full certificate chain	
+51e217b7fe	2026-07-17	M	picked	New: Option to grab season packs before all episodes have aired	
+a7eea45efb	2026-07-17	CI	skipped-ci	Improve autopilot detection	
+0bfe736eb3	2026-07-17	CI	skipped-ci	Improve bug report template	
+fdb9e3f9fb	2026-07-17	B	picked	Dispose of logging targets	
+974d5377cb	2026-07-17	B	picked	Fixed: Improve parsing of some anime season packs	
+a29f15e92b	2026-07-17	M	resolved	New: Import list option to add tags to existing series while processing	kept fork GetMonitored(); adopted Dictionary AllSeriesTvdbIds
+0799cd5bef	2026-07-19	B	picked	Multiple Translations updated by Weblate	
+535fb01bf2	2026-07-19	B	picked	Automated API Docs update	
+4bb999c083	2026-07-19	F	stage2	Add labels to add settings cards	
+e71cfc51c9	2026-07-19	F	stage2	Add labels to selection checkboxes	
+9dd58cc9a7	2026-07-19	CI	skipped-ci	Add label to override autopilot	
+4f530984f7	2026-07-19	F	stage2	Fixed sorting on manage modals	
+cecb4052e4	2026-07-19	B	picked	Fixed: Improve caching of images without re-reading files from the disk	
+fb3012d4f4	2026-07-19	F	stage2	Fix status icon for completed tasks without a message	
+7e627f6947	2026-07-19	B	picked	Fixed: rqbit output path mapping	
+2fbeff4383	2026-07-25	B	picked	Multiple Translations updated by Weblate	
+8112b536a2	2026-07-25	F	stage2	Improve accessibility of series status indicators	
+650a452bf0	2026-07-25	M	picked	New: Sorting Blocklist, History and Queue by Quality	
+34b201aafa	2026-07-25	M	resolved	New: Option to skip free space check when grabbing	dropped fork TODO comment: upstream splits grab/import free-space options, which is what the comment deferred
+ae788519c8	2026-07-25	F	stage2	Keyboard activation for check inputs	
+208838d0f5	2026-07-25	B	picked	Fallback to name tag in media info stream titles for mp4	
+cca615b8e6	2026-07-25	B	picked	HTTP Basic Auth credentials with non-ASCII characters	
+5775194409	2026-07-25	B	picked	Multiple Translations updated by Weblate	
+8a019e17a5	2026-07-25	B	picked	Automated API Docs update	
+e876cd28e7	2026-07-26	F	stage2	Make tooltip and popover anchors keyboard accessible	
+7726ddf9b9	2026-07-26	F	stage2	Make manual import cells keyboard accessible	
+b0b16f1fe7	2026-07-26	F	stage2	Don't refetch interactive search results when switching tabs	
+26d55458e7	2026-07-26	F	stage2	Close modal after saving provider	
+fde8bb0ecf	2026-07-26	B	picked	Fixed: Connecting to Jellyfin 12+	
+2933f1bfef	2026-07-26	CI	skipped-ci	Remove waiting-for-info label after correcting issues	
+93e8c54b81	2026-08-04	B	picked	Multiple Translations updated by Weblate	
+fae7240d64	2026-08-04	M	picked	New: Calendar date selector	
+cd08509385	2026-08-04	B	picked	New: Only search for individual anime episodes for unaired seasons	
+143a007cec	2026-08-04	B	picked	Fixed: Ignore invalid languages during Manual Import	
+3d0029e4c8	2026-08-04	M	picked	Announce clipboard copy results to screen readers	
+bcab4b0dab	2026-08-04	B	picked	Use same request builder for all Emby/Jellyfin requests	
+b966b53daa	2026-08-04	B	resolved	Downgrade System.IO.FileSystem.AccessControl to 5.0.0	kept fork NLog 6.1.2; took deliberate AccessControl downgrade
+9e8d455667	2026-08-04	B	picked	Bump Mono.Unix to 7.1.0	
+a8d50c1641	2026-08-04	B	picked	Bump sqlite3 to 3.53.4	
+95acb08e01	2026-08-04	B	picked	Bump NUnit to 4.6.1	
+f88571be33	2026-08-04	B	picked	Bump FFprobe to 9.0	
+7b54ccdc1a	2026-08-04	B	picked	Fixed: Avoid marking grab as failed when qBittorrent already has that release	
+818ac70df1	2026-08-04	F	stage2	Announce sidebar messages to screen readers	
+be9b16c5ad	2026-08-12	B	picked	Multiple Translations updated by Weblate	
+7650fa19bf	2026-08-12	B	picked	Include reason in release rejection message	
+ae5b03bcfc	2026-08-12	B	picked	Fixed: Ensure date is parsed before 4-digit absolute episode number	
+a533a1a463	2026-08-12	B	picked	Fixed: Skip 'N-Z-B' as release group name	
+249f131371	2026-08-12	M	picked	Expose pages as named main landmarks	
+8f0d18e5ff	2026-08-12	M	picked	Identify Queue download progress to screen readers	
+3381b393f4	2026-08-12	CI	skipped-ci	Close PRs without author activity in last 90 days	
+59468add52	2026-08-12	F	stage2	Bump node.js to 24 LTS	
+30661f86be	2026-08-12	M	picked	Bump .NET to 10.0.11	
+9bb2f390bd	2026-08-12	B	picked	Bump coverlet.collector to 10.0.1	
+c87a61c49c	2026-08-12	B	picked	Bump GitHubActionsTestLogger to 3.0.5	
+b67fff7174	2026-08-12	CI	skipped-ci	Build and lint frontend in parallel	
+fe09a68895	2026-08-12	B	picked	Bump FFprobe to 9.0.1	
+da2284d7ea	2026-08-12	B	picked	Caching for the same series path in free space specification	
+a7fa9dc34a	2026-08-18	B	picked	Multiple Translations updated by Weblate	
+9cba4a29a2	2026-08-18	B	picked	Don't start miniprofiler if it's disabled	
+10e445d556	2026-08-18	B	picked	New: Do not blocklist similar NZBs from a different indexer	
+4e41825838	2026-08-18	F	stage2	Remove help joke from loading messages	
+e27c1f47a5	2026-08-18	M	picked	Announce indexer and download client test results	
+6f12070e8c	2026-08-24	B	picked	Multiple Translations updated by Weblate	
+2b79067248	2026-08-24	B	picked	New: Option to reject and blocklist torrents containing rejected extensions at grab time	
+bcb333fd8c	2026-08-24	F	stage2	Localize examples for date and time settings	
+a4a2583dea	2026-08-24	F	stage2	Fix configured timezone usage in moment	
+f089df054f	2026-08-25	B	picked	Improve zip extraction	
+1579a8bb7f	2026-08-25	M	picked	New: Add hostname validation	
+022f69e14b	2026-08-25	M	picked	New: Add Trusted Networks setting	
+79483e2542	2026-08-29	B	picked	Multiple Translations updated by Weblate	
+aee587697f	2026-08-29	B	picked	Automated API Docs update	
+c0e8597189	2026-08-29	B	picked	Fixed: Preferred size comparison for multi-episode release	
+85964fec18	2026-08-29	B	picked	Fix allowed hosts check check on config file changes	
+6f850c5b9c	2026-08-29	B	picked	Fixed: Importing single files from Freebox	
+c0023b4c22	2026-08-29	B	picked	Set PooledConnectionLifetime to 30 minutes	
+a4448b720d	2026-08-29	F	stage2	Improve restart required behavior	
+900cc21d3b	2026-08-29	B	picked	New: Support for Polish tracker releases	
+b84a621e99	2026-08-29	B	picked	New: Parsing file names with ambiguous episode numbering	
+2eca8c9c61	2026-09-05	B	picked	Multiple Translations updated by Weblate	
+3d87d4cb12	2026-09-05	B	picked	Fixed: BroadcasTheNet searches for three digit episode numbers	
+1b5aa55515	2026-09-05	B	picked	Fixed: Improve logging for 'Allowed Hosts' and 'Trusted Networks'	
+d2b791139a	2026-09-05	B	picked	Trim and drop empty entries when splitting host and network lists	
+5bebd38100	2026-09-05	F	stage2	Don't show Open Browser setting on unsupported setups	
+22e0f2bc4f	2026-09-05	CI	skipped-ci	Cache nuget packages	
+9614f74c5f	2026-09-05	B	picked	Fixed: IPv6 Addresses for Download Clients	
+6421bb6218	2026-09-05	B	picked	New: Parse Web release with EAC3 Audio as WEB-DL	
+4ae579ef5e	2026-09-05	B	picked	Remove unused package references	
+9a77276702	2026-09-05	B	picked	Don't skip health check if Allowed Hosts is set to *	
+2ae9bc0946	2026-09-05	F	stage2	Clean up pending changes and fix OAuth on an existing import list	
+7c4c81a418	2026-09-05	B	picked	Fixed: Series mapping by relative base folder name during Manual Import	
+5352e16d95	2026-09-05	B	picked	Fixed: Pagination for Trakt import lists	
+9c0d8deb01	2026-09-09	B	picked	Update help text for Allowed Hosts	
+acd45e4be3	2026-09-10	B	picked	Multiple Translations updated by Weblate	
+ae29755cfa	2026-09-10	B	picked	Log warning if hardlinking failed and fallbacks to copy	
+808d483613	2026-09-10	B	picked	Fixed: Don't parse release group as hash	
+d4b99a1019	2026-09-10	B	picked	Add missing content types to v5 API	
+fd484eb628	2026-09-10	B	picked	Bump .NET to 10.0.12	
+368a40acef	2026-09-10	B	picked	Parse full range for multi-season packs	
+91c4ae17c0	2026-09-10	B	picked	Fixed: Parsing of multi-episode releases with anime-style release group	
+2a5607e0fb	2026-09-15	B	picked	Multiple Translations updated by Weblate	
+77ef058dca	2026-09-15	M	picked	New: Match anime season packs named by season title	
+bdd4f0b7dd	2026-09-15	B	picked	New: Search anime season titles without season parameter	
+9f0cb9284b	2026-09-15	M	picked	New: OIDC authentication	
+91aeb5260c	2026-09-15	B	picked	Cleanse email addresses from logs	
+70829703c9	2026-09-15	B	picked	Fixed: Don't cache media covers that aren't downloaded	
+4f42405932	2026-09-15	B	picked	Add v5 MediaCoverController	
+76c684e097	2026-09-15	F	stage2	Reset loaded state for series images when URL changes	
+e5761eceb0	2026-09-25	B	picked	Multiple Translations updated by Weblate	
+f278f17b5d	2026-09-25	B	picked	Automated API Docs update	
+dbb5c33f14	2026-09-25	B	picked	Internal restart fixes	
+8033170da0	2026-09-25	B	picked	Bump FFMpegCore to 5.5.0 and FFprobe to 9.0.2	
+56d29e02ae	2026-09-25	B	picked	Bump Dapper, MailKit and Polly	
+7bfb953e8a	2026-09-25	B	picked	Bump Microsoft.AspNetCore.Authentication.OpenIdConnect to 10.0.12	
+93bed3223d	2026-09-25	B	empty	Remove System.Drawing.Common	
+1580ff87c1	2026-09-25	B	picked	Fixed: Manual Interaction Required Notifications for Unknown Series	
+d9e7ea0501	2026-09-25	M	picked	v5 UI Foundation	
+a267097a32	2026-09-25	M	picked	v5 UI Containers, Toolbear, Sidebar and Headings	
+a39334288a	2026-09-25	M	picked	v5 Series Index	
+22d8961c44	2026-09-25	M	picked	v5 Series Details	
+fcdc91262c	2026-09-25	M	picked	v5 Calendar	
+4fb11bf986	2026-09-25	F	stage2	v5 Activity and Wanted	
+2c057e9b82	2026-09-25	M	resolved	v5 Settings	kept fork CopySizesToBelow key alongside upstream keys
+600f152265	2026-09-25	F	stage2	Replace react-dnd with dnd-kit	
+9f6853a95d	2026-09-25	M	picked	v5 Add New Series	
+d85b036ab8	2026-09-25	M	picked	v5 Library Import	
+b2413c1e09	2026-09-25	F	stage2	Replace PostCSS variables with custom properties and @custom-media	
+dc984cf175	2026-09-25	F	stage2	Rename CSS modules to .module.css	
+3731e9dc47	2026-09-25	M	picked	Replace webpack with Vite	
+481ffa84a9	2026-09-25	F	stage2	Update v5 redesign styling	
+b9da16d63e	2026-09-25	M	picked	New: Move 'Test Parsing' and 'Manual Import' to menu on page header	
+a8a82905e7	2026-09-25	F	stage2	Hide home until we have something to show	
+4e7590137f	2026-10-02	B	picked	Multiple Translations updated by Weblate	
+f382d6e8f9	2026-10-02	B	picked	New: Update all matching Plex libraries, not just the first match	
+9e5d1573ee	2026-10-02	CI	skipped-ci	Fix typo in documentation	
+f22ca68e9d	2026-10-02	B	picked	New: Irish language	
+287cb42315	2026-10-02	M	picked	Virtualize Interactive Search results	
+1c94b6600d	2026-10-02	M	picked	Improve Vite dev server support	
+8f2d47a32d	2026-10-02	F	stage2	Fix double border on path input with additional buttons	
+523724b684	2026-10-02	F	stage2	Fix key spread warnings in AutoSuggestInput	
+4e8ad878ad	2026-10-02	F	stage2	Convert dimensions to TypeScript and use for breakpoints	
+383dae178c	2026-10-02	F	stage2	Use custom media breakpoints in CSS	
+1d7ff23918	2026-10-02	F	stage2	Replace react-document-title with useEffect	
+64dc5d9574	2026-10-02	F	stage2	Close menus when a menu item is pressed	
+0e132ed1a5	2026-10-02	F	stage2	Fix authentication settings after merge conflict	
+7004c3df7b	2026-10-02	F	stage2	Series search results styling	
+c74a5edb14	2026-10-02	F	stage2	Fix path input buttons wrapping on mobile	
+a7c95ce330	2026-10-02	F	stage2	Convert remaining FormGroup usages to FormRow	
+525e675a55	2026-10-02	F	stage2	Remove unused FormGroup and FormInputGroup	
+5b09fed7fd	2026-10-02	F	stage2	Show check inputs beside their label on mobile	
+97d89b7f0d	2026-10-02	F	stage2	Fix series posters on touch devices and row height with tags	
+aa2791c2c8	2026-10-02	F	stage2	Fix hidden checkbox input escaping custom check containers	
+3fc1db2b98	2026-10-02	F	stage2	Allow table header cells to wrap on desktop	
+46955e359a	2026-10-02	B	resolved	Fixed: Search before triggering On Series Add notifications	kept fork UnmonitorOnDownload handling; SeriesAddCompletedEvent now published last, after search and completed-series unmonitor
+46e2bec9d0	2026-10-02	F	stage2	Fix `yarn start` on Windows	
+8e609aefa4	2026-10-04	B	picked	Multiple Translations updated by Weblate	
+6856af8bb6	2026-10-04	B	picked	Improve Deluge reconnection logic	
+da7fa1f8d7	2026-10-04	B	picked	Fixed: Parsing anime partial and multi-season packs with a subgroup prefix	
+9283091c93	2026-10-04	F	stage2	Sticky header for calendar	
+b049b1ba1f	2026-10-04	B	picked	New: Full Transmission label support	
+454b4c4403	2026-10-04	B	picked	Return error seriesId and season number aren't both included	
+ae7a61c106	2026-10-04	B	picked	Add logging for Manual Interaction required	
+c1c5144e7c	2026-10-04	F	stage2	Include CSS Module filename name in class	
+86584e8cc4	2026-10-04	F	stage2	Fix actions spacing	
+0eb86d8afb	2026-10-04	F	stage2	Fix styling for float inputs with unit	
+da990630a1	2026-10-04	B	picked	Fix slow loading of manage episodes on missing series folder	
+4542b66c3c	2026-10-08	B	picked	Multiple Translations updated by Weblate	
+b59552cfea	2026-10-08	B	picked	Restrict ImageSharp decoders and suppress 3.x advisories	
+b4e9ab1791	2026-10-08	M	picked	Translations and Episode Order	
+c774458010	2026-10-08	M	picked	Season Titles	
+4be71f2c5b	2026-10-08	M	picked	Preferred metadata language setting	
+4cfd439cbd	2026-10-08	B	picked	Allow some flexibility in release date parsing	
+76e436005e	2026-10-08	B	picked	Fixed: Importing anime from Simkl Import List	
+5f5fd1e5eb	2026-10-08	B	picked	More system directories	
+a83ffea245	2026-10-08	B	picked	Increase iterations to match OWASP recommendations	
+0bdf2087a2	2026-10-08	M	picked	New: Lockout after failed login attempts	
+9efa5a0698	2026-10-08	B	picked	Don't return passwords and secrets from settings API	
+b0bc052701	2026-10-08	B	picked	Path validation rejects relative path segments	
+178b034505	2026-10-08	M	picked	Refresh browser after resetting API Key	
+14771abc54	2026-10-08	M	picked	New: Enable Forms authentication by default	
+93b5da55b3	2026-10-08	B	picked	Clean up permissions on Windows	
+c340e50b7f	2026-10-08	B	picked	Use constant time comparison for API key and password hashes	
+5c8e4f1d17	2026-10-08	F	stage2	Improve precision rounding statistics	
+1bffb720d8	2026-10-08	F	stage2	Fix Interactive Search layout on smaller screens	
+f4f1a88dc5	2026-10-08	F	stage2	Fix popovers overflowing the viewport on mobile	
+8b23970f37	2026-10-08	F	stage2	Fix page scroll staying locked when a modal unmounts while open	
+4d7dcf1e1d	2026-10-08	F	stage2	Improve spacing between description list items on mobile	
+c8cd4cdc7c	2026-10-08	M	picked	Show no airings message on calendar single day view	
+096f4e29f7	2026-10-08	B	picked	Fix validation for empty values in media management	
+b0bde26f81	2026-10-10	B	picked	Resolve episodes accross multi-season packs	
+4ebfc48477	2026-10-10	B	picked	Clear all expired cache entries periodically	
+0932ff5ba7	2026-10-10	M	picked	Hours instead of days for Air Date Grace Period	
+be26be8ae0	2026-10-10	M	picked	New: Option to remove tags from series removed from import list	
+a6ed62f133	2026-10-10	M	picked	Don't cache translations during development	
+155f3fd0f7	2026-10-10	F	stage2	Fix loading indicator with Reduced Motion enabled	
+4f63215b3d	2026-10-10	F	stage2	Fixed: Sorting Interactive Search results by language	
+843c5e8120	2026-10-10	F	stage2	Update frontend dependencies	
+01d1d9c516	2026-10-10	F	stage2	Center search suggestions dropdown	
+eb55c5d44e	2026-10-10	F	stage2	Page message and input for files improvements	
+f2cf7193a9	2026-10-10	F	stage2	Improve alert readability with Color-impaired mode	
+ecbbc2cdcb	2026-10-10	M	picked	Reduce payload size when saving series	
+afbb3e4261	2026-10-10	B	picked	Multiple Translations updated by Weblate	
+9215ed61d4	2026-10-10	B	picked	Automated API Docs update	
+4831dfe91c	2026-10-10	F	stage2	Make Calendar grid navigable with screen readers	
+5bd36c0333	2026-10-11	B	picked	Multiple Translations updated by Weblate	
+adf53108f0	2026-10-11	B	picked	Cleanup downloads removed from client	
+ae891953b1	2026-10-11	M	picked	Label Calendar episode buttons for screen readers	
+a81a5d81a9	2026-10-11	F	stage2	Hide more/less buttons for short length overviews	
+0ac6f584ac	2026-10-11	F	stage2	Fix date custom filters for series	
+2ce652eb11	2026-10-11	M	picked	Allow multiple show statuses chips in poster options	
+c125365c64	2026-10-11	M	picked	Change episode order in series edit	
+6fed7b2250	2026-10-11	F	stage2	Fix calendar view translations	
+fc5380f962	2026-10-11	F	stage2	Show full series path on mouse hover	
+b3f9d4e301	2026-10-11	B	picked	Multiple Translations updated by Weblate	
+477249dee6	2026-10-11	F	stage2	Optimize search worker performance	
+0ad7a31fba	2026-10-11	B	picked	Fix NZBGet history message showing token in message	
+eb50a8a439	2026-10-11	F	stage2	Show series path on its own line on mobile and copy it on click	
+49e1a31981	2026-10-11	F	stage2	Fix long root folder paths overlapping in mobile select	
+47afab061e	2026-10-11	F	stage2	Fix Season Information popover alignment	
+8d491d0cd0	2026-10-11	F	stage2	Link header logo to series list	
+2dffaf5132	2026-10-11	M	picked	Fix import selected to handle only completed downloads	
+9d0920b470	2026-10-11	F	stage2	Fix deepMerge for columns in state	
+ddc7edf192	2026-10-11	M	picked	Translation improvements	
+b20f28f86c	2026-10-11	F	stage2	Remove gap between table and pager	
+8bc7ca8979	2026-10-11	F	stage2	Fix spacing between alerts on Log Files page	
+2499c0ae08	2026-10-11	B	picked	Multiple Translations updated by Weblate	
+7581ac887f	2026-10-11	M	picked	Show Test All results on indexer cards	
+698bb1dbb7	2026-10-11	M	picked	Make Calendar episode groups keyboard accessible	
+6c9d41960f	2026-10-12	B	picked	Multiple Translations updated by Weblate	
+72abb2885a	2026-10-12	F	stage2	Disable imported select if no eligible records found	
+59c22e8599	2026-10-12	B	picked	Use default page size recommended by the indexer	
+bf00a7710a	2026-10-12	B	picked	Don't fail to load HTML during development if file doesn't exist	
+fc67367333	2026-10-12	CI	skipped-ci	Update workflows for v5 beta	
+3c8b8573d9	2026-10-12	O	picked	Generate v3 API docs too	
+6d607b09aa	2026-10-12	B	picked	Update v3 API docs	
+57816c149d	2026-10-12	CI	skipped-ci	Look for previous tag in same major version	
+43ed8fa16d	2026-10-14	B	picked	Multiple Translations updated by Weblate	
+0453868974	2026-10-14	B	resolved	Bump .NET to 10.0.13	took upstream removal of System.Resources.Extensions from tray app (framework-provided)
+7c504d98ce	2026-10-14	B	picked	Pin System.Security.Cryptography.Pkcs to 10.0.13	
+234326c2ad	2026-10-14	M	picked	New: Update series path after files have been moved	
+4a56bc32f9	2026-10-14	B	picked	New: Fail torrents with rejected file extensions that qBittorrent skipped downloading	
+c28e4b71c6	2026-10-14	B	picked	Show indexer Fail Downloads settings without advanced settings enabled	
+1457b928fe	2026-10-14	CI	skipped-ci	Update incomplete/invalid issue messaging	
+d9aba4ca50	2026-10-14	CI	skipped-ci	Don't run labeling workflows in parallel	
+8b30015629	2026-10-14	F	stage2	Tooltips not flipping when they would overflow viewport padding	
+49a121e3c4	2026-10-14	F	stage2	Increase custom format score input width and always show border	
+07442aa408	2026-10-14	F	stage2	New: Add name to edit modals	
+88b5b94e93	2026-10-14	F	stage2	Stay on series details page when the title slug changes during a refresh	
+9273663101	2026-10-14	F	stage2	Don't start interactive search for episode until requested	
+1f546e5e3f	2026-10-14	M	picked	Fixed: Ignore download removing from download client	
+863f52ab0c	2026-10-14	F	stage2	Label queue progress popovers for screen readers	
+af34322ff6	2026-10-14	M	picked	Show Test All results on download client cards	
+179ff26355	2026-10-14	F	stage2	Consider unknown series queue items filter in queue status count	
+1c01b720a5	2026-10-14	B	picked	New: Fail executables and potentially dangerous files by default for most indexers	
+d137dc5a19	2026-10-14	B	picked	Automated API Docs update	
+dcadb5b1f3	2026-10-15	B	picked	Multiple Translations updated by Weblate	
+bc7c87def0	2026-10-15	B	picked	Disable response cache in authentication endpoints	
+f0c202d66e	2026-10-15	M	picked	Show season pack upgrade threshold examples on one line based on entered value	
+227bd30d26	2026-10-15	F	stage2	Ensure translations are available immediately	
+e52c9310a8	2026-10-15	F	stage2	Label, alert link and quality profile contrast	
+5325f18b9a	2026-10-15	F	stage2	Series table column widths, tags and table options button	
+2e1e3f61f3	2026-10-15	F	stage2	Add and delete buttons for settings tables	
+ed0dc41aac	2026-10-15	F	stage2	Light theme contrast and colors	
+29b428b717	2026-10-15	F	stage2	Account for sticky header when scrolling to today on Month view	
+9a04626f8d	2026-10-15	F	stage2	Fixed: Copy to clipboard causing series links tooltip to scroll	
+e807a23462	2026-10-15	F	stage2	Reduce how often UI settings are fetched	
+76c006b946	2026-10-15	M	picked	Accent header color with optional gradient	
+42359526c7	2026-10-15	F	stage2	Fixed: Calendar Search for Missing	
+17c88203a6	2026-10-15	F	stage2	Add place-content to stylelint properties order	
+4949bff1eb	2026-10-15	M	picked	Show Test All results on import list cards	
+7d09ae5d45	2026-10-15	F	stage2	Fix removing tags from bulk edit series	
+cc90aba6b3	2026-10-15	F	stage2	Fixed: Series index legend colors not matching progress bars	
+6100139f78	2026-10-15	F	stage2	Full height calendar status bar and improved status colors	
+3e788b38ca	2026-10-15	F	stage2	Fixed: Color-impaired mode patterns	
+a2b6054a8f	2026-10-15	F	stage2	Detailed progress bar enabled by default for series overview	
+b287a95ca0	2026-10-16	B	picked	Automated API Docs update	
+460022a72e	2026-10-16	B	picked	Validate restored database and keep previous DB until after restore	
+4471c0ffaf	2026-10-16	F	stage2	Fixed: Quality profile size editor limited to 400 MiB/min	
+e3dbe600f0	2026-10-16	F	stage2	Fixed: Changing a quality profile size changing other sizes	
+5dc4c256d7	2026-10-16	F	stage2	Manage Episodes resetting Manual Import sort	
+90eab43f0b	2026-10-16	F	stage2	Fixed: Importing custom format with multiple conditions	
+3c9169d0f8	2026-10-16	F	stage2	App updated modal not showing	
+b0051ce25c	2026-10-16	F	stage2	Interactive search layout	
+2d3dc1e535	2026-10-16	F	stage2	Sign out button overflowing its panel	
+94a76f1f1f	2026-10-16	B	picked	Allow pushed releases when indexer by name cannot be found	
+b1d810215a	2026-10-16	B	picked	Mark all series as eligible for refresh for scheduled task	
+c71f658716	2026-10-16	B	picked	Fix flaky test	
+00d95f0fd9	2026-10-16	F	stage2	Link to series in tag details	
+e9abf8ca5a	2026-10-16	F	stage2	Fix keyboard shortcuts and add type-ahead to selects	
+0f1846a352	2026-10-16	F	stage2	Stack season stat labels on small screens	
+3022489013	2026-10-16	F	stage2	Improve labels	
+34e54cb5ea	2026-10-16	F	stage2	Fixed: Interactive Search title column too narrow before scrolling	
+aeaad93eca	2026-10-16	F	stage2	Errors not shown when adding a series fails	
+7f6028bf90	2026-10-16	F	stage2	Custom format score changes lost when saving quickly	
+70cb3609e6	2026-10-16	F	stage2	Tooltip arrow colors matching tooltip	
+2cc618889a	2026-10-16	F	stage2	Improve copied indicator for copy buttons with a label	
+2b39049ee6	2026-10-16	M	picked	Size restrictions have moved to Quality Profiles	
+ef4994fdff	2026-10-18	B	picked	Multiple Translations updated by Weblate	
+44c93b9a80	2026-10-18	F	stage2	Improve form labels and modal headings for screen readers	
+69fd6f1344	2026-10-18	B	picked	Fixed: On Import Complete notification could use wrong series	
+b949ab0971	2026-10-18	B	picked	Ignore command body when deserializing command resource	
+c9bc5785c9	2026-10-18	F	stage2	Fix option key for Disabled For Localhost	
+f5588436bb	2026-10-18	F	stage2	Lighter warm and card surfaces in light theme	
+61ececdda1	2026-10-18	F	stage2	Improve quality group appearance when editing groups	
+0eaa157ce5	2026-10-18	F	stage2	Fixed: Dragging quality groups dropping in the wrong position	
+0bffefe7c8	2026-10-18	B	picked	Version header missing from API error responses	
+f1513a82ec	2026-10-18	B	picked	Fix error trying to return episode file that didn't exist	
+ff9c170d48	2026-10-18	F	stage2	Status indicator caused extra scrolling on Chromium browsers	
+4e8db86439	2026-10-18	F	stage2	Remove swiping to open/close from mobile sidebar	
+886cfb4cdc	2026-10-18	F	stage2	Sticky, shorter page header on small screens	
+916793ce4d	2026-10-18	F	stage2	Fixed: Series files were always moved after changing path	
+7ccafd3a13	2026-10-18	F	stage2	Fix deleting of release profiles	
+10e9ec8ee1	2026-10-20	B	picked	Multiple Translations updated by Weblate	
+781c0c4f67	2026-10-20	B	picked	New: Trakt Smart Import List	
+3b1ce6dedf	2026-10-20	B	picked	New: Optional inactive seeding time limit for qBittorrent	
+8f8226786b	2026-10-20	M	picked	Remove legacy SeasonNumber from parsed episode info	
+3f2a287675	2026-10-20	F	stage2	More subtle outline on tinted labels	
+08a5b5a885	2026-10-20	F	stage2	Better icon for seasons and series without aired episodes	
+374b514c7d	2026-10-20	CI	skipped-ci	Run deploy after build only for upstream repository	
+bc24de10b4	2026-10-20	F	stage2	Improve screen reader form validation feedback	
+f416c322b8	2026-10-20	B	picked	Refresh queue on changed download clients	
+7e24a7d9da	2026-10-20	B	picked	Fixed: Refreshing pending releases on removal	
+274039128c	2026-10-20	F	stage2	Fixed: Average file size calculation	
+92eeb0e4f2	2026-10-20	F	stage2	Fixed: Interactive Search horizontal scrollbar only reachable at the bottom of results	
+91d1fcde40	2026-10-20	F	stage2	Fix styling of poster select	
+b3d4bb8c18	2026-10-20	F	stage2	Fix deepmerge state for array values	
+4283db04f7	2026-10-24	B	picked	Multiple Translations updated by Weblate	
+0494bb3075	2026-10-24	B	picked	Automated API Docs update	
+7ebb149bad	2026-10-24	B	picked	Split media info migration into batches for lower memory usage	
+ab857c9b3e	2026-10-24	M	picked	Add episode ordering warning when disabled	
+2605a40a8c	2026-10-24	F	stage2	Allow unmonitoring of seasons and episodes when series is unmonitored	
+1de9f6951f	2026-10-24	F	stage2	Use correct endpoint for season history	
+2dc61580b0	2026-10-24	B	picked	Fixed: Wildcard IP addresses in Allowed Hosts	
+3bd78f471d	2026-10-24	F	stage2	Fixed: Series column in Queue could wrap too aggressively	
+d9d5f5ed9e	2026-10-24	F	stage2	Update missing/cutoff unmet after toggling monitored	
+f9243cee99	2026-10-24	F	stage2	Update icon sizes	
+465b5192ac	2026-10-24	M	picked	Remember Me for OIDC login	
+718d4a392d	2026-10-25	B	picked	Multiple Translations updated by Weblate	
+bd3d0229b8	2026-10-25	B	picked	Bump .NET to 10.0.14	
+7e5dd8a2cd	2026-10-25	M	picked	Improve Calendar view and menu accessibility	
+e485b87abb	2026-10-25	M	picked	Give icon-only controls descriptive names	
+77c8a4393c	2026-10-25	B	picked	Automated API Docs update	
+4525a01dcf	2026-10-25	B	empty-resolved	Fixed: iCal All-Day events	kept fork all-day iCal fix (server-local date via explicit Y/M/D); upstream uses the UTC date, which shifts evening airings to the next day for western timezones
+a6171f0ca6	2026-10-25	B	picked	Added response type for v3 Custom Format schema	
+9041f4d8f1	2026-10-27	B	picked	Multiple Translations updated by Weblate	
+5b2f3a5040	2026-10-27	B	picked	Automated API Docs update	
+75788feec8	2026-10-27	B	picked	Suppress additional ImageSharp 3.x advisory	
+615764804e	2026-10-27	B	picked	Fixed: Clearing release group in Manual Import	
+4b7fc91fc4	2026-10-27	B	picked	Import qBittorrent single-file torrents from root_path	
+defb547840	2026-10-27	M	picked	Add series names to library action buttons	
+edbfc93fa2	2026-10-27	M	picked	Add episode context to search button labels	
+7d21515764	2026-10-27	F	stage2	Clean MediaInfo interface after streams split	
+b6a0438c65	2026-10-27	B	picked	Drop codec Id from audio streams in API response	
+b8b7fbac56	2026-10-27	B	picked	Multiple Translations updated by Weblate	
+94f6d43bc5	2026-10-27	B	picked	Automated API Docs update	
+c3234fba12	2026-10-27	F	stage2	Outline style for buttons	
+273d472e61	2026-10-27	M	picked	New: Redesigned episode details	
+6d31dfb46c	2026-10-27	F	stage2	Increase modal size to 100% on medium and smaller screens	
+88a36d0432	2026-10-27	F	stage2	Smaller modal padding on small screens	
+3e783996e8	2026-10-27	F	stage2	Fixed: Series index footer statistics	
+3bc1c419ba	2026-10-27	B	picked	Fix Trakt audio channels formatting	
+58fe696648	2026-10-27	M	picked	Show warning before closing Edit Series modal when there are pending changes	
+527d3e6e3b	2026-10-29	B	picked	Multiple Translations updated by Weblate	
+967240dff8	2026-10-29	M	picked	New: TMDb Import Lists	
+9ad65e1e6b	2026-10-29	M	picked	Display every season of multi-season packs	
+39cc101890	2026-10-29	M	picked	Add Multi-Season Pack release type	
+a6bda47cf0	2026-10-29	F	stage2	Fixed: Calendar height in Safari and show fewer days on narrower devices	
+06500f5443	2026-10-29	F	stage2	Collapsible sidebar on touch devices	
+8e25f16315	2026-10-29	B	resolved	Improve cleansing of long log messages	ported upstream's long-message cleansing onto fork's NLog 6 composition layout (SimpleLayout is sealed in NLog 6)
+cb4d5e07bb	2026-10-29	F	stage2	Series search input refactor	
+76f3e4570d	2026-10-29	M	picked	Add download context to queue action buttons	
+562b679a76	2026-10-29	M	picked	Add release names to history and blocklist actions	
+eddc906905	2026-10-29	M	picked	Fixed: Norwegian translations and date formats not working	
+272c751f1f	2026-10-29	O	picked	Ignore dotnet-tools generated by dotnet new manifest	
+7aac06dd6c	2026-10-29	CI	skipped-ci	Bump github actions	
+43d500c02e	2026-10-29	F	stage2	Fixed: Episode file details missing when opened from History or Queue	
+e45e2e375f	2026-10-31	B	picked	Multiple Translations updated by Weblate	
+98ab33b815	2026-10-31	B	picked	Automated API Docs update	
+ad10503c91	2026-10-31	F	stage2	Fix duplicate requests on load and memoize command lookups	
+1da336d948	2026-10-31	B	resolved	Apply auto tags to refreshed series during full refresh	kept fork scannedPaths de-dup of rescans; applied upstream UpdateTags(seriesLocal) fix
+126ba171de	2026-10-31	B	picked	Use hash lookups in import list sync	
+54c6f38468	2026-10-31	M	picked	Use lookups instead of nested scans when updating series and downloads	
+3abdde77e2	2026-10-31	B	picked	Exclude expired entries from cached values	
+5942d8f12e	2026-10-31	F	stage2	New: Replace interactive search with cards instead of table	
+7c4ddf0fcd	2026-10-31	F	stage2	Update series link color in episode details modal	
+4d2d1eac47	2026-10-31	M	picked	New: Mark advanced settings and make fewer settings advanced	
+a2c90d021f	2026-10-31	B	picked	Improve rejection message for import failures due to permissions	
+8afe4f9c62	2026-10-31	B	picked	Include error message for import failures	
+562de53ba1	2026-10-31	F	stage2	Use correct branding for external series links	
+b3321b15a5	2026-10-31	B	picked	Fixed: Interactive search failing when a release couldn't be processed	
+807b7b7d56	2026-10-31	M	picked	Improve System action labels for screen readers	
+00cb3de89f	2026-10-31	M	picked	Add folder paths to Manual Import buttons	
+2a7c4c408c	2026-10-31	B	picked	TVRage ID in Kodi episode guide	
+3b21b27d23	2026-10-31	M	picked	Use series ID in series URLs and allow duplicate title slugs	
+106a86a2c8	2026-10-31	B	picked	Import list tags shared between lists	
+8545d06e45	2026-10-31	B	picked	BTN multi-season searches	
+1222907baa	2026-10-31	B	picked	Fix HDB multi-season searches	
+979fc5ae7e	2026-10-31	F	stage2	Fixed: Series details navigation to use filters and sorting from index	
+9a41dfc129	2026-10-31	F	stage2	Fix actions spacing for override and grab modal	
+71e95b541e	2026-11-02	B	picked	Multiple Translations updated by Weblate	
+fad31c8de5	2026-11-02	B	picked	Allow importing multi-season packs	
+c36f2298c2	2026-11-02	M	picked	Give custom filter buttons more context	
+57f6aa8b55	2026-11-02	F	stage2	Fixed: Links to series details for newly added series	
+c6b705a701	2026-11-02	B	picked	Compact JSON responses for API endpoints	
+9a3b85ef5c	2026-11-02	F	stage2	Reduce spacing in interactive search results	
+1f6730ff71	2026-11-02	F	stage2	Fixed: Queue refreshing too often	
+81dffabd9a	2026-11-02	B	picked	Deserialize typed HTTP responses from bytes instead of a string copy	
+dd1026b945	2026-11-02	B	picked	Parse SABnzbd queue and history responses in a single pass	
+fdb286731c	2026-11-02	B	picked	Only split JSON up to the failing line when building error snippet	
+c7e87b16ff	2026-11-02	B	picked	Fix delete files progress logger messaging	
+6803fff059	2026-11-02	B	picked	Deserialize JSON with STJson directly from UTF-8 bytes	
+7d83c6c83e	2026-11-02	M	picked	Improve edit settings buttons accessibility	
+8108f9ae16	2026-11-02	M	picked	File stats for deletion confirmation in manage episodes	
+606eca6fbd	2026-11-02	F	stage2	Fixed: Spinner not shown while bulk deleting series	
+82ade96e46	2026-11-02	F	stage2	Disable font ligatures	
+c018578e4b	2026-11-02	B	picked	Fixed: Don't log Postgres password during database migration	
+162dcb5834	2026-11-16	B	picked	Fixed: Reject releases and imports that match multiple series	
+8a55af790a	2026-11-16	B	resolved	Load only the series needed for calendar episodes	kept fork GetMonitored() alongside upstream FindByIds()
+fa1a97e647	2026-11-16	B	picked	Copy series images directly instead of a JSON round trip	
+fcee4b7bfa	2026-11-16	B	resolved	Query only deleted series in removed series health check	kept fork GetMonitoredSeries() alongside upstream GetSeriesByStatus()
+21041246bf	2026-11-16	B	picked	Find season folder for nested anime files in multi-season packs	
+41e0fd8c3d	2026-11-16	B	picked	Remove leftover Kometa translations	
+ea16d69761	2026-11-16	M	picked	Add accessible move controls to sortable lists	
+2247ad959e	2026-11-16	B	picked	Cleanse API keys in JSON-escaped query strings from logs	
+c55bf29f18	2026-11-16	B	picked	Fixed: Removing pending releases from queue via v3 API	
+9fcb70e689	2026-11-16	B	picked	Fix getting items from Flood with an empty post-import tags setting	
+5e8440054b	2026-11-16	F	stage2	Fix label for select with multi-languages in manual import	
+bdeefe8353	2026-11-16	B	picked	Bump FFMpegCore to 6.0.0	
+59a1175b6f	2026-11-16	B	picked	Bump .NET to 10.0.15	
+acdd7baa9a	2026-11-16	F	stage2	Fixed: Table pagination	
+6c1dba24a2	2026-11-16	B	picked	Fix conditions by using the logical AND operator	
+51a2412af2	2026-11-16	B	picked	Multiple Translations updated by Weblate	
+413aa6c96d	2026-11-22	B	picked	Multiple Translations updated by Weblate	
+a19a42ceea	2026-11-22	B	picked	Automated API Docs update	
+1a8d5a2b1b	2026-11-22	B	picked	Support virtiofs mounts in Disk Space	
+69ff21107b	2026-11-22	B	resolved	Push series updates when episode monitored status changes	merged constructor: fork Lazy<ISeriesService> + upstream IEventAggregator
+0646137363	2026-11-22	F	stage2	Fixed: Update screen when toggling monitored on Wanted pages	
+1bf18e0996	2026-11-22	B	picked	Display the Sonarr icon in ntfy notifications	
+8c50e4469e	2026-11-22	B	picked	Fixed: On Import Complete notifications when manually importing multiple downloads	
+a91cde06e3	2026-11-22	B	picked	Fix OIDC login when userinfo returns an unparsable JSON Content-Type	
+dc753a6c52	2026-11-22	F	stage2	Improve image descriptions for screen readers	
+b10180c37e	2026-11-22	B	picked	Fixed: Exclude commentary streams from media info augmentation	
+4f3e73cb01	2026-11-22	M	picked	Add a skip link to the main content	
+d6b4af3c73	2026-11-22	B	picked	New: OIDC back-channel logout	
+d3eee35422	2026-11-22	B	picked	Fixed: Parsing languages on cultures with a dotless i	
+035d4c2c65	2026-11-22	M	picked	Fix displaying season numbers in parse result	
+e5617ddaa3	2026-11-22	B	picked	Update Dapper and Npgsql	
+03f822c782	2026-11-22	B	picked	Bump FFprobe to 9.1	
