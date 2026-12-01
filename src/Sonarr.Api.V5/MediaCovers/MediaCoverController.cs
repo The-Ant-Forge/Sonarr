@@ -30,6 +30,12 @@ public class MediaCoverController : Controller
     [Produces("image/jpeg", "image/png", "image/gif")]
     public Results<PhysicalFileHttpResult, NotFound> GetMediaCover(int seriesId, string filename)
     {
+        // Route values are percent-decoded (%5C -> '\'), so reject anything that isn't a bare file name
+        if (!filename.IsBareFileName())
+        {
+            return TypedResults.NotFound();
+        }
+
         var filePath = Path.Combine(_appFolderInfo.GetAppDataPath(), "MediaCover", seriesId.ToString(), filename);
 
         if (!_diskProvider.FileExists(filePath) || _diskProvider.GetFileSize(filePath) == 0)

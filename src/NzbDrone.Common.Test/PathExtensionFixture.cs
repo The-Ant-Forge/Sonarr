@@ -28,6 +28,22 @@ namespace NzbDrone.Common.Test
             return fakeEnvironment.Object;
         }
 
+        [TestCase("poster.jpg", true)]
+        [TestCase("poster-500.jpg", true)]
+        [TestCase("fanart.png", true)]
+        [TestCase(@"..\..\config.jpg", false)]
+        [TestCase("../../config.jpg", false)]
+        [TestCase(@"sub\poster.jpg", false)]
+        [TestCase("sub/poster.jpg", false)]
+        [TestCase(@"C:\poster.jpg", false)]
+        [TestCase("..", false)]
+        [TestCase(".", false)]
+        [TestCase("", false)]
+        public void IsBareFileName_should_only_accept_plain_file_names(string fileName, bool expected)
+        {
+            fileName.IsBareFileName().Should().Be(expected);
+        }
+
         [TestCase(@"c:\test\", @"c:\test")]
         [TestCase(@"c:\\test\\", @"c:\test")]
         [TestCase(@"C:\\Test\\", @"C:\Test")]
