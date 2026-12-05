@@ -57,6 +57,10 @@ From the 2026-03-10 code review (`docs/spec-code-review-260310.md`):
   Design note (not a bug, worth a decision): the generated initial password, the password-reset token
   (`Auth-ResetRequested`) are written in plaintext to the Warn-level `Auth` log by design — the log is the
   out-of-band channel. Anyone with log/log-DB read access can use them while they are valid.
+  **Decided 2026-12-05: keep upstream's behaviour.** Both log lines are upstream code (Sonarr/Sonarr `develop`),
+  not ours, and the log is the *only* channel the reset token is delivered on, so removing it breaks password
+  reset. Reading the logs already needs filesystem or admin access to the box, the token is single-use and lives
+  15 minutes, and diverging would add a merge conflict on every upstream sync.
 
 ## Other Planned Work
 
