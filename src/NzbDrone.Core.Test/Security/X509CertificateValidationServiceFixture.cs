@@ -5,6 +5,7 @@ using NUnit.Framework;
 using NzbDrone.Core.Configuration;
 using NzbDrone.Core.Security;
 using NzbDrone.Core.Test.Framework;
+using NzbDrone.Test.Common;
 
 namespace NzbDrone.Core.Test.Security
 {
@@ -47,6 +48,8 @@ namespace NzbDrone.Core.Test.Security
                 SslPolicyErrors.RemoteCertificateChainErrors);
 
             result.Should().BeFalse();
+
+            ExceptionVerification.ExpectedErrors(1);
         }
 
         // --- No SSL errors ---
@@ -131,6 +134,8 @@ namespace NzbDrone.Core.Test.Security
                 SslPolicyErrors.RemoteCertificateChainErrors);
 
             result.Should().BeFalse();
+
+            ExceptionVerification.ExpectedErrors(1);
         }
 
         // --- Enabled validation rejects errors ---
@@ -147,6 +152,8 @@ namespace NzbDrone.Core.Test.Security
                 errors);
 
             result.Should().BeFalse();
+
+            ExceptionVerification.ExpectedErrors(1);
         }
 
         // --- Localhost does NOT bypass when no errors (fast path) ---
@@ -175,6 +182,8 @@ namespace NzbDrone.Core.Test.Security
                 SslPolicyErrors.RemoteCertificateChainErrors | SslPolicyErrors.RemoteCertificateNameMismatch);
 
             result.Should().BeFalse();
+
+            ExceptionVerification.ExpectedErrors(1);
         }
 
         [Test]
