@@ -110,6 +110,7 @@ When the backend renames/removes a v5 field or query parameter, the UI must chan
 - NUnit for unit/integration/automation tests
 - Test projects mirror source: `NzbDrone.Core.Test/` → `NzbDrone.Core/`
 - Run via VS Test Explorer or command line: `dotnet test src/Sonarr.sln`
+- CI: `.github/workflows/ci.yml` runs on push to `v5-develop` — backend build + unit tests (excluding Manual/Integration/Automation/Windows categories) and frontend lint + build.
 
 ## Localization
 - Source strings: `src/NzbDrone.Core/Localization/en.json`
