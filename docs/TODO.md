@@ -52,7 +52,15 @@ From the 2026-03-10 code review (`docs/spec-code-review-260310.md`):
   - Builds frontend (`yarn build`)
   - Packages Windows artifacts (Inno Setup installer at `distribution/windows/setup/`)
   - Creates a GitHub Release with versioned tag and installer artifact
-  - Reference upstream's `build_v5.yml` + `deploy.yml` for patterns; all 8 existing workflows are currently disabled on the fork
+  - Reference upstream's `build_v5.yml` + `deploy.yml` for patterns (removed from our `.github/` in
+    `eb0691f0a4`; `git show eb0691f0a4^:.github/workflows/build_v5.yml`)
+  - Needs Actions re-enabled: it is **disabled on the repo** (2026-12-05) to save runner minutes.
+    `.github/workflows/ci.yml` (Release build + tests, frontend lint + build) is kept for then.
+- [ ] **Declare expected logs in tests** — in a Debug build, `LoggingTest` fails any test that
+  logs a Warn/Error it did not declare. 42 tests do, across auth/password reset, OIDC back-channel
+  logout, SSL bypass, import blocking, Deluge reconnect and DB restore — mostly our own features.
+  Look at each (is the log legitimate, or a symptom?), then add `ExceptionVerification.ExpectedWarns(n)`
+  / `ExpectedErrors(n)`. Once done, CI can go back to `-c Debug`.
 
 ## Other Planned Work
 
