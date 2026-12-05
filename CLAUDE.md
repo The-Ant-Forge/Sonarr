@@ -171,6 +171,8 @@ git log HEAD..upstream/develop --oneline     # review new commits (upstream deve
 git cherry-pick <sha>                         # pick what we need
 ```
 
+Upstream's `.github/` (workflows, issue/PR templates, funding, labeler config) was removed on 2026-12-05: issues are disabled here and none of those workflows ran on this fork. When picking up upstream changes, resolve modify/delete conflicts under `.github/` with `git rm -r --ignore-unmatch .github`.
+
 ## Relationship to Radarr
 Sonarr is the original *arr project (formerly NzbDrone). Radarr was forked from Sonarr for movies. Both share similar architecture, patterns, and the `NzbDrone.*` namespace. Radarr is at `D:\Dev\Radarr` on .NET 8; Sonarr is ahead on .NET 10.
 
