@@ -52,11 +52,11 @@ From the 2026-03-10 code review (`docs/spec-code-review-260310.md`):
   the Inno Setup installer, stamps the assembly version from the tag, attaches to the release (draft if
   missing). Smoke-tested from a CI artifact. Follow-ups: first real release should be cut from a `v5.0.0-antforge.N`
   tag (the only existing release is the old v4 line); other platforms (linux/macOS) not built.
-- [ ] **Declare expected logs in tests** — in a Debug build, `LoggingTest` fails any test that
-  logs a Warn/Error it did not declare. 42 tests do, across auth/password reset, OIDC back-channel
-  logout, SSL bypass, import blocking, Deluge reconnect and DB restore — mostly our own features.
-  Look at each (is the log legitimate, or a symptom?), then add `ExceptionVerification.ExpectedWarns(n)`
-  / `ExpectedErrors(n)`. Once done, CI can go back to `-c Debug`.
+- [x] **Declare expected logs in tests** — all 42 undeclared Warn/Error logs reviewed (2026-12-05); every one is
+  legitimate behaviour for its scenario and is now declared with `ExpectedWarns`/`ExpectedErrors`. CI is back on `-c Debug`.
+  Design note (not a bug, worth a decision): the generated initial password, the password-reset token
+  (`Auth-ResetRequested`) are written in plaintext to the Warn-level `Auth` log by design — the log is the
+  out-of-band channel. Anyone with log/log-DB read access can use them while they are valid.
 
 ## Other Planned Work
 

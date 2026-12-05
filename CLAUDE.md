@@ -110,7 +110,7 @@ When the backend renames/removes a v5 field or query parameter, the UI must chan
 - NUnit for unit/integration/automation tests
 - Test projects mirror source: `NzbDrone.Core.Test/` → `NzbDrone.Core/`
 - Run via VS Test Explorer or command line: `dotnet test src/Sonarr.sln`
-- CI: `.github/workflows/ci.yml` is **manual only** (`workflow_dispatch`; `gh workflow run ci.yml`) — backend build + unit tests (excluding Manual/Integration/Automation/Windows categories) and frontend lint + build. Gates run locally. Actions is enabled on the repo. It builds Release, so the Debug-only undeclared-log check does not run in CI.
+- CI: `.github/workflows/ci.yml` is **manual only** (`workflow_dispatch`; `gh workflow run ci.yml`) — backend build + unit tests (excluding Manual/Integration/Automation/Windows categories) and frontend lint + build. Gates run locally. Actions is enabled on the repo. It builds Debug, so the undeclared Warn/Error log check in `LoggingTest` runs there too — a new test that logs a Warn/Error must declare it (`ExceptionVerification.ExpectedWarns(n)` / `ExpectedErrors(n)`).
 - Releases: `.github/workflows/release.yml` builds the self-contained win-x64 package (console + tray app + UI, upstream `windows-core-x64` zip layout) and the Inno Setup installer on `windows-latest`. Push a `v{upstream}-antforge.{n}` tag (assembly version becomes `{upstream}.{n}`, e.g. `v5.0.0-antforge.180` -> `5.0.0.180`) or dispatch with `tag=<existing tag>`: files are attached to that tag's release, created as a **draft** if missing. Dispatch with no tag = test build, workflow artifact only. Smoke-test a build with `Sonarr.Console.exe -nobrowser -data=<scratch dir>` and a pre-made `config.xml` on a spare port.
 
 ## Localization
