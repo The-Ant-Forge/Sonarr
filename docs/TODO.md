@@ -47,15 +47,11 @@ From the 2026-03-10 code review (`docs/spec-code-review-260310.md`):
 
 ## Release Infrastructure
 
-- [ ] **GitHub Actions release workflow** — Create a `workflow_dispatch`-triggered workflow that:
-  - Builds backend (`dotnet build src/Sonarr.sln -c Release` + tray app)
-  - Builds frontend (`yarn build`)
-  - Packages Windows artifacts (Inno Setup installer at `distribution/windows/setup/`)
-  - Creates a GitHub Release with versioned tag and installer artifact
-  - Reference upstream's `build_v5.yml` + `deploy.yml` for patterns (removed from our `.github/` in
-    `eb0691f0a4`; `git show eb0691f0a4^:.github/workflows/build_v5.yml`)
-  - Needs Actions re-enabled: it is **disabled on the repo** (2026-12-05) to save runner minutes.
-    `.github/workflows/ci.yml` (Release build + tests, frontend lint + build) is kept for then.
+- [x] **GitHub Actions release workflow** — `.github/workflows/release.yml` (2026-12-05): tag push or
+  dispatch builds the self-contained win-x64 zip (`Sonarr.<version>.windows-core-x64.zip` + `.sha256`) and
+  the Inno Setup installer, stamps the assembly version from the tag, attaches to the release (draft if
+  missing). Smoke-tested from a CI artifact. Follow-ups: first real release should be cut from a `v5.0.0-antforge.N`
+  tag (the only existing release is the old v4 line); other platforms (linux/macOS) not built.
 - [ ] **Declare expected logs in tests** — in a Debug build, `LoggingTest` fails any test that
   logs a Warn/Error it did not declare. 42 tests do, across auth/password reset, OIDC back-channel
   logout, SSL bypass, import blocking, Deluge reconnect and DB restore — mostly our own features.
