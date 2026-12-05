@@ -110,7 +110,7 @@ When the backend renames/removes a v5 field or query parameter, the UI must chan
 - NUnit for unit/integration/automation tests
 - Test projects mirror source: `NzbDrone.Core.Test/` → `NzbDrone.Core/`
 - Run via VS Test Explorer or command line: `dotnet test src/Sonarr.sln`
-- CI: `.github/workflows/ci.yml` runs on push to `v5-develop` — backend build + unit tests (excluding Manual/Integration/Automation/Windows categories) and frontend lint + build.
+- CI: `.github/workflows/ci.yml` runs on push to `v5-develop` — backend build + unit tests (excluding Manual/Integration/Automation/Windows categories) and frontend lint + build. **Actions are disabled on the repo (2026-12-05)** to save runner minutes — the workflow is kept for when it is re-enabled (Settings → Actions, or `gh api -X PUT repos/The-Ant-Forge/<repo>/actions/permissions -F enabled=true`). Gates run locally. Builds Release, so the Debug-only undeclared-log check does not run in CI.
 
 ## Localization
 - Source strings: `src/NzbDrone.Core/Localization/en.json`
