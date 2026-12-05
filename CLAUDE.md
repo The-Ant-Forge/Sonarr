@@ -110,7 +110,7 @@ When the backend renames/removes a v5 field or query parameter, the UI must chan
 - NUnit for unit/integration/automation tests
 - Test projects mirror source: `NzbDrone.Core.Test/` → `NzbDrone.Core/`
 - Run via VS Test Explorer or command line: `dotnet test src/Sonarr.sln`
-- CI: `.github/workflows/ci.yml` is **manual only** (`workflow_dispatch`; `gh workflow run ci.yml`) — backend build + unit tests (excluding Manual/Integration/Automation/Windows categories) and frontend lint + build. Gates run locally. Actions is enabled on the repo. It builds Debug, so the undeclared Warn/Error log check in `LoggingTest` runs there too — a new test that logs a Warn/Error must declare it (`ExceptionVerification.ExpectedWarns(n)` / `ExpectedErrors(n)`).
+- CI: `.github/workflows/ci.yml` runs on every push to `v5-develop` (public repo: standard runners are free) and by hand (`gh workflow run ci.yml`) — backend build + unit tests (excluding Manual/Integration/Automation/Windows categories) and frontend lint + build. Gates still run locally first. Actions is enabled on the repo. It builds Debug, so the undeclared Warn/Error log check in `LoggingTest` runs there too — a new test that logs a Warn/Error must declare it (`ExceptionVerification.ExpectedWarns(n)` / `ExpectedErrors(n)`).
 - Releases: `.github/workflows/release.yml` builds the self-contained win-x64 package (console + tray app + UI, upstream `windows-core-x64` zip layout) and the Inno Setup installer on `windows-latest`. Push a `v{upstream}-antforge.{n}` tag (assembly version becomes `{upstream}.{n}`, e.g. `v5.0.0-antforge.180` -> `5.0.0.180`) or dispatch with `tag=<existing tag>`: files are attached to that tag's release, created as a **draft** if missing. Dispatch with no tag = test build, workflow artifact only. Smoke-test a build with `Sonarr.Console.exe -nobrowser -data=<scratch dir>` and a pre-made `config.xml` on a spare port.
 
 ## Localization
@@ -144,7 +144,7 @@ Tags follow the pattern `v{upstream}-antforge.{commit-count}`:
 | `v4.0.17-antforge.80` | 80 of our own commits, rooted in upstream v4.0.17 |
 | `v4.0.18-antforge.95` | After cherry-picking from upstream v4.0.18 |
 
-The upstream version part reflects which stable release we're aligned with. The `antforge.N` counter is the number of our own commits (`git log --oneline v5-develop --not --remotes=upstream | wc -l`). When cherry-picking from a new upstream release, bump the upstream part.
+The upstream version part reflects which stable release we're aligned with. The `antforge.N` counter is the previous tag's N plus the commits since it: `git describe --tags --match 'v*-antforge.*' --abbrev=0` gives the last tag, `git rev-list --count <last-tag>..v5-develop` the increment. (The old `--not --remotes=upstream | wc -l` formula stopped working after the 2026-12 upstream sync — it returns ~5000.) Pushing the tag runs `release.yml`. When cherry-picking from a new upstream release, bump the upstream part.
 
 ### Documentation or commentary
 Never use real TV show names. Always make up example ones.
