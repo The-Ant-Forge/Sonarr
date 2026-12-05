@@ -1,0 +1,176 @@
+# Release build: a Windows x64 package (self-contained backend + tray app + UI),
+# laid out like upstream's Sonarr.<version>.windows-core-x64.zip, plus an Inno
+# Setup installer. Packaging follows upstream's removed build_v5.yml/package.sh.
+#
+#  - push of a `v*` tag, or workflow_dispatch with `tag`: build that tag, then
+#    attach the files to the GitHub release of the same name (created as a DRAFT
+#    if it does not exist yet).
+#  - workflow_dispatch with no tag: build the selected ref and upload a workflow
+#    artifact only (test mode, no release is touched).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to build and attach to its release (empty = test build, artifact only)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Windows x64 package
+    # windows-latest: the tray app (net10.0-windows, WinForms) and the Inno Setup
+    # compiler (ISCC.exe, checked in) only run on Windows; building everything there
+    # avoids stitching artifacts across runners.
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      FRAMEWORK: net10.0
+      RUNTIME: win-x64
+      SONARR_MAJOR_VERSION: '5'
+      INPUT_TAG: ${{ github.event.inputs.tag }}
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+          persist-credentials: false
+
+      - name: Resolve tag and version
+        id: meta
+        run: |
+          tag=""
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then tag="$GITHUB_REF_NAME"; else tag="$INPUT_TAG"; fi
+
+          if [ -z "$tag" ]; then
+            # Test build: numeric-only, unmistakably not a release number
+            version="5.0.0.${GITHUB_RUN_NUMBER}"
+          elif [[ "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)-antforge\.([0-9]+)$ ]]; then
+            # v5.0.0-antforge.172 -> 5.0.0.172 (upstream version + our commit counter)
+            version="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}"
+          elif [[ "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            version="${BASH_REMATCH[1]}"
+          else
+            echo "::error::Cannot derive a numeric version from tag '$tag' (expected vX.Y.Z-antforge.N)"
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "SONARR_VERSION=$version" >> "$GITHUB_ENV"
+          echo "Building version $version (tag: ${tag:-none, test build})"
+
+      - name: Stamp assembly version
+        run: |
+          sed -i -e "s/<AssemblyVersion>[0-9.*]\+<\/AssemblyVersion>/<AssemblyVersion>${SONARR_VERSION}<\/AssemblyVersion>/" src/Directory.Build.props
+          grep -n "<AssemblyVersion>" src/Directory.Build.props
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Enable corepack (yarn pinned via packageManager)
+        run: corepack enable
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '24'
+          cache: yarn
+
+      - name: Frontend build
+        run: |
+          yarn install --frozen-lockfile
+          yarn build
+
+      - name: Backend publish (self-contained win-x64, console + tray app)
+        run: >-
+          dotnet msbuild -restore src/Sonarr.sln
+          -p:SelfContained=true -p:Configuration=Release -p:Platform=Windows
+          -p:RuntimeIdentifiers=win-x64 -p:EnableWindowsTargeting=true
+          -t:PublishAllRids
+
+      - name: Package (upstream layout)
+        run: |
+          set -e
+          folder="_output/${RUNTIME}/${FRAMEWORK}/Sonarr"
+          rm -rf "_output/${RUNTIME}" _artifacts
+          mkdir -p "$folder" _artifacts
+
+          cp -r "_output/${FRAMEWORK}/${RUNTIME}/publish/." "$folder"
+          cp -r "_output/Sonarr.Update/${FRAMEWORK}/${RUNTIME}/publish" "$folder/Sonarr.Update"
+          cp LICENSE.md "$folder"
+          cp -r "_output/${FRAMEWORK}-windows/${RUNTIME}/publish/." "$folder"
+          cp -r _output/UI "$folder/UI"
+
+          rm -f "$folder"/Sonarr.Mono.* "$folder"/Mono.Posix.NETStandard.* "$folder"/libMonoPosixHelper.*
+          cp "$folder"/Sonarr.Windows.* "$folder/Sonarr.Update/"
+
+          for f in Sonarr.exe Sonarr.Console.exe UI/index.html Sonarr.Update/Sonarr.Update.exe; do
+            test -f "$folder/$f" || { echo "::error::missing $f in package"; exit 1; }
+          done
+
+          name="Sonarr.${SONARR_VERSION}.windows-core-x64"
+          (cd "_output/${RUNTIME}/${FRAMEWORK}" && 7z a -tzip -mx=5 "$GITHUB_WORKSPACE/_artifacts/${name}.zip" ./Sonarr > /dev/null)
+
+      - name: Installer (Inno Setup)
+        env:
+          BRANCH: antforge
+        working-directory: distribution/windows/setup
+        shell: cmd
+        run: build.bat
+
+      - name: Checksums
+        run: |
+          cd _artifacts
+          ls -l
+          for f in *.zip *.exe; do sha256sum "$f" | sed 's/ \*/  /' > "$f.sha256"; done
+          cat ./*.sha256
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sonarr-${{ steps.meta.outputs.version }}-windows-x64
+          path: _artifacts/*
+          compression-level: 0
+          if-no-files-found: error
+
+  release:
+    name: Attach to GitHub release
+    needs: build
+    if: needs.build.outputs.tag != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.build.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sonarr-${{ needs.build.outputs.version }}-windows-x64
+          path: dist
+
+      - name: Create draft release if missing, then upload
+        run: |
+          set -e
+          ls -l dist
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            # --verify-tag: never create a tag implicitly. Draft so notes can be written before publishing.
+            gh release create "$TAG" --draft --verify-tag --title "$TAG" --generate-notes
+          fi
+          gh release upload "$TAG" dist/* --clobber

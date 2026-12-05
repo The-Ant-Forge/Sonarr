@@ -5,9 +5,8 @@
 # Automation and Windows-only test categories are excluded.
 name: CI
 
+# Manual only: gates run locally and CI on every push is not relied on.
 on:
-  push:
-    branches: [v5-develop]
   workflow_dispatch:
 
 permissions:
